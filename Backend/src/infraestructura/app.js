@@ -1,0 +1,32 @@
+const express = require('express');
+const mongoose = require('mongoose');
+
+const app = express();
+app.use(express.json());
+
+// 🔗 RUTAS
+const trabajadorRoutes = require('../routes/trabajadorRoutes');
+app.use('/trabajador', trabajadorRoutes);
+
+// Conexión a MongoDB
+mongoose.connect('mongodb://localhost:27017/oficioYA');
+
+const connection = mongoose.connection;
+
+connection.once('open', () => {
+  console.log('🟢 Conexión a la DB exitosa');
+});
+
+connection.on('error', (err) => {
+  console.log('error en la conexion de la db', err);
+});
+
+// Ruta de prueba
+app.get('/', (req, res) => {
+  res.json({ response: 'success' });
+});
+
+// Server
+app.listen(3000, () => {
+  console.log('🚀 Server ready en http://localhost:3000');
+});
