@@ -8,6 +8,10 @@ app.use(express.json());
 const trabajadorRoutes = require('../routes/trabajadorRoutes');
 app.use('/trabajador', trabajadorRoutes);
 
+// Rutas Usuario 
+const usuarioRoutes = require('../routes/UsuarioRoutes')
+app.use('/usuario', usuarioRoutes);
+
 // Conexión a MongoDB
 mongoose.connect('mongodb://localhost:27017/oficioYA');
 

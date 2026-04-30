@@ -1,0 +1,15 @@
+const usuarioService = require('../service/UsuarioService');
+
+async function crearUsuario(req, res) {
+    try {
+        const data = req.body;
+        const result = await usuarioService.crearUsuario(data);
+        res.status(201).json(result);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+};
+
+module.exports = {
+    crearUsuario
+};

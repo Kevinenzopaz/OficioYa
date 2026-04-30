@@ -1,0 +1,33 @@
+const Usuario = require('../modelos/Usuario')
+
+const crearUsuario = async (data) => {
+    const { nombre, apellido, email, password } = data;
+
+    if (!nombre || !apellido || !email || !password) {
+        throw new Error("Todos los campos son obligatorios");
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        throw new Error("El formato del email no es válido");
+    }
+
+    // Validar si el mail ya existe
+    const existeEmail = await Usuario.findOne({ email });
+    if (existeEmail) {
+        throw new Error("El email ya se encuentra registrado");
+    }
+
+    const usuario = new Usuario(data);
+    const usuarioGuardado = await usuario.save();
+
+    // Convierto a objeto y elimino el password para no devolverlo en la respuesta
+    const usuarioResponse = usuarioGuardado.toObject();
+    delete usuarioResponse.password;
+
+    return usuarioResponse;
+}
+
+module.exports = {
+    crearUsuario
+}
