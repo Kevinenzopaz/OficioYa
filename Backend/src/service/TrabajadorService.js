@@ -1,12 +1,33 @@
-const Trabajador =require('../modelos/Trabajador')
+const Trabajador = require('../modelos/Trabajador')
 
 
 const crearTrabajador = async (data) => {
-    const trabajador = new Trabajador(data);
-    const result = await trabajador.save();
-    return result;
-};
 
+    const { nombre, apellido, email, password, oficio } = data;
+
+    if (!nombre || !apellido || !email || !password || !oficio) {
+        throw new Error("Todos los campos son obligatorios");
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        throw new Error("El formato del email no es válido");
+    }
+
+    // Validar si el mail ya existe
+    const existeEmail = await Trabajador.findOne({ email });
+    if (existeEmail) {
+        throw new Error("El email ya se encuentra registrado");
+    }
+
+    const trabajador = new Trabajador(data);
+    const trabajadorGuardado = await trabajador.save();
+
+    const trabajadorResponse = trabajadorGuardado.toObject();
+    delete trabajadorResponse.password;
+
+    return trabajadorResponse;
+};
 
 const login = async (data) => {
     const { email, password } = data;
@@ -14,9 +35,9 @@ const login = async (data) => {
     if (!user) {
         throw new Error("Email incorrecto");
     }
-  if (password !== user.password) {
-    throw new Error("contraseña incorrecta");
-}
+    if (password !== user.password) {
+        throw new Error("contraseña incorrecta");
+    }
 
     /*generar token
     const token = jwt.sign(
@@ -35,7 +56,7 @@ const login = async (data) => {
             role: user.role
         }
     };
-};module.exports={
+}; module.exports = {
     crearTrabajador,
     login
 }
