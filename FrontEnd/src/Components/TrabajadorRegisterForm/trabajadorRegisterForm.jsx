@@ -1,0 +1,84 @@
+
+import './trabajadorRegisterForm.css'
+import { useState } from 'react'
+import { crearTrabajador } from '../../Services/trabajadorService'
+import { toast } from 'react-toastify';
+
+export default function TrabajadorRegisterForm() {
+
+    const [nombre, setNombre] = useState('');
+    const [apellido, setApellido] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [oficio, setOficio] = useState('');
+    const [errorMessage, setErrorMessage] = useState('')
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setErrorMessage('')
+
+        try {
+            const data = { nombre, apellido, email, password, oficio };
+            const response = await crearTrabajador(data);
+            toast.success(response.message || 'Trabajador registrado exitosamente');
+            resetForm();
+            // Redirigir al login
+        } catch (error) {
+            setErrorMessage(error.message || 'Ocurrio un error al registrar el trabajador')
+        }
+    }
+
+    const resetForm = () => {
+        setNombre('');
+        setApellido('');
+        setEmail('');
+        setPassword('');
+        setOficio('');
+    }
+
+    return (
+        <div className='worker-registerContainer'>
+            <h2 className='worker-titleForm'>Crear cuenta</h2>
+            <p className='worker-subTitleForm'>Registrate como <span>trabajador</span> en OficioYa</p>
+
+            {errorMessage && (
+                <div className="worker-systemErrorMessage">
+                    <p>{errorMessage}</p>
+                </div>
+            )}
+
+            <form className="worker-registerForm" onSubmit={handleSubmit} noValidate>
+                <div className="worker-inputContainer">
+                    <label>Nombre</label>
+                    <input type="text" placeholder='Ingresa tu nombre' value={nombre} onChange={(e) => setNombre(e.target.value)} />
+                </div>
+
+                <div className="worker-inputContainer">
+                    <label>Apellido</label>
+                    <input type="text" placeholder='Ingresa tu apellido' value={apellido} onChange={(e) => setApellido(e.target.value)} />
+                </div>
+
+                <div className="worker-inputContainer">
+                    <label>Email</label>
+                    <input type="email" placeholder='Ingresa tu email' value={email} onChange={(e) => setEmail(e.target.value)} />
+                </div>
+
+                <div className="worker-inputContainer">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder='Ingresa tu contraseña' value={password} onChange={(e) => setPassword(e.target.value)} />
+                </div>
+
+                <div className="worker-inputContainer">
+                    <label>Oficio</label>
+                    <input type="text" placeholder='Ingresa tu oficio' value={oficio} onChange={(e) => setOficio(e.target.value)} />
+                </div>
+
+                <button type="submit" className='worker-btnCreateAccount'>Registrarse</button>
+            </form>
+
+            <div className='worker-redirect'>
+                <p>¿Ya tienes cuenta? <a href="">Inicia Sesión</a></p>
+            </div>
+        </div>
+    );
+}
