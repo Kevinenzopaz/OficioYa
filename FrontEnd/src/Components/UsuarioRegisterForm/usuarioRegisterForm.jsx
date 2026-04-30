@@ -1,6 +1,6 @@
 import './usuarioRegisterForm.css'
 import { useState } from 'react'
-import { registrarUsuario } from '../../Services/registerService'
+import { registrarUsuario } from '../../Services/usuarioService'
 import { toast } from 'react-toastify';
 
 export default function UsuarioRegisterForm() {
@@ -34,41 +34,41 @@ export default function UsuarioRegisterForm() {
     }
 
     return (
-        <div className="registerContainer">
-            <h2 className='titleForm'>Crear cuenta</h2>
-            <p className="subTitleForm">Registrate como <span>usuario</span> en OficioYa</p>
+        <div className="user-registerContainer">
+            <h2 className='user-titleForm'>Crear cuenta</h2>
+            <p className="user-subTitleForm">Registrate como <span>usuario</span> en OficioYa</p>
 
             {errorMessage && (
-                <div className="systemErrorMessage">
+                <div className="user-systemErrorMessage">
                     <p>{errorMessage}</p>
                 </div>
             )}
 
-            <form className="registerForm" onSubmit={handleSubmit} noValidate>
-                <div className="inputContainer">
+            <form className="user-registerForm" onSubmit={handleSubmit} noValidate>
+                <div className="user-inputContainer">
                     <label>Nombre</label>
                     <input type="text" placeholder='Ingresa tu nombre' value={nombre} onChange={(e) => setNombre(e.target.value)} />
                 </div>
 
-                <div className="inputContainer">
+                <div className="user-inputContainer">
                     <label>Apellido</label>
                     <input type="text" placeholder='Ingresa tu apellido' value={apellido} onChange={(e) => setApellido(e.target.value)} />
                 </div>
 
-                <div className="inputContainer">
+                <div className="user-inputContainer">
                     <label>Email</label>
                     <input type="email" placeholder='Ingresa tu email' value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
 
-                <div className="inputContainer">
+                <div className="user-inputContainer">
                     <label>Contraseña</label>
                     <input type="password" placeholder='Ingresa tu contraseña' value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
 
-                <button type="submit" className='btnCreateAccount'>Registrarse</button>
+                <button type="submit" className='user-btnCreateAccount'>Registrarse</button>
             </form>
 
-            <div className='redirect'>
+            <div className='user-redirect'>
                 <p>¿Ya tienes cuenta? <a href="">Inicia Sesión</a></p>
             </div>
         </div>

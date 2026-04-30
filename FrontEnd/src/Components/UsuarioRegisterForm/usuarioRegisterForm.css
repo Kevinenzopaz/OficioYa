@@ -1,4 +1,4 @@
-.registerContainer {
+.user-registerContainer {
     background: linear-gradient(145deg, #1e293b, #0f172a);
     color: #ffffff;
     padding: 40px;
@@ -12,7 +12,7 @@
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.titleForm {
+.user-titleForm {
     font-size: 1.8rem;
     font-weight: 700;
     margin: 0 0 8px 0;
@@ -21,7 +21,7 @@
     color: #ffffff;
 }
 
-.subTitleForm {
+.user-subTitleForm {
     font-size: 1rem;
     color: #94a3b8;
     text-align: left;
@@ -29,24 +29,24 @@
     margin: 0 0 24px 0;
 }
 
-.subTitleForm span {
+.user-subTitleForm span {
     font-weight: 600;
     color: #60a5fa;
 }
 
-.registerForm {
+.user-registerForm {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-.inputContainer {
+.user-inputContainer {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.inputContainer label {
+.user-inputContainer label {
     font-size: 0.85rem;
     font-weight: 500;
     color: #cbd5e1;
@@ -54,7 +54,8 @@
     width: 100%;
 }
 
-.inputContainer input {
+.user-inputContainer input,
+.user-inputContainer select {
     background-color: rgba(15, 23, 42, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 8px;
@@ -65,17 +66,23 @@
     transition: all 0.3s ease;
 }
 
-.inputContainer input::placeholder {
+.user-inputContainer select option {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.user-inputContainer input::placeholder {
     color: #475569;
 }
 
-.inputContainer input:focus {
+.user-inputContainer input:focus,
+.user-inputContainer select:focus {
     border-color: #3b82f6;
     background-color: rgba(30, 41, 59, 0.8);
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
-.btnCreateAccount {
+.user-btnCreateAccount {
     background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: white;
     font-weight: 600;
@@ -89,24 +96,24 @@
     box-shadow: 0 8px 25px -5px rgba(37, 99, 235, 0.5);
 }
 
-.btnCreateAccount:hover {
+.user-btnCreateAccount:hover {
     box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.7);
     transform: translateY(-2px);
     background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
-.btnCreateAccount:active {
+.user-btnCreateAccount:active {
     transform: translateY(1px);
 }
 
-.redirect {
+.user-redirect {
     text-align: center;
     margin-top: 24px;
     font-size: 14px;
     color: #94a3b8;
 }
 
-.redirect a {
+.user-redirect a {
     color: #60a5fa;
     text-decoration: none;
     font-weight: 600;
@@ -114,12 +121,12 @@
     transition: color 0.3s ease;
 }
 
-.redirect a:hover {
+.user-redirect a:hover {
     color: #93c5fd;
     text-decoration: underline;
 }
 
-.systemErrorMessage {
+.user-systemErrorMessage {
     background-color: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.3);
     border-radius: 8px;
@@ -130,7 +137,7 @@
     gap: 8px;
 }
 
-.systemErrorMessage p {
+.user-systemErrorMessage p {
     color: #f87171;
     font-size: 13px;
     margin: 0;
@@ -138,33 +145,35 @@
     text-align: left;
 }
 
-.inputContainer input:not(:placeholder-shown):invalid {
+.user-inputContainer input:not(:placeholder-shown):invalid,
+.user-inputContainer select:not(:placeholder-shown):invalid {
     border-color: #ef4444;
     background-color: rgba(239, 68, 68, 0.05);
 }
 
-.inputContainer input:not(:placeholder-shown):invalid:focus {
+.user-inputContainer input:not(:placeholder-shown):invalid:focus,
+.user-inputContainer select:not(:placeholder-shown):invalid:focus {
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
     border-color: #ef4444;
 }
 
 @media (max-width: 480px) {
-    .registerContainer {
+    .user-registerContainer {
         padding: 32px 24px;
         margin: 30px 16px;
         width: 90%;
         border-radius: 12px;
     }
 
-    .titleForm {
+    .user-titleForm {
         font-size: 1.6rem;
     }
 
-    .subTitleForm {
+    .user-subTitleForm {
         font-size: 0.9rem;
     }
 
-    .btnCreateAccount {
+    .user-btnCreateAccount {
         padding: 13px;
         font-size: 14px;
     }
