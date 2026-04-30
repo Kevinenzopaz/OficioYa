@@ -44,28 +44,28 @@ export default function UsuarioRegisterForm() {
                 </div>
             )}
 
-            <form className="registerForm" onSubmit={handleSubmit}>
+            <form className="registerForm" onSubmit={handleSubmit} noValidate>
                 <div className="inputContainer">
                     <label>Nombre</label>
-                    <input type="text" placeholder='Ingresa tu nombre' value={nombre} onChange={(e) => setNombre(e.target.value)} required />
+                    <input type="text" placeholder='Ingresa tu nombre' value={nombre} onChange={(e) => setNombre(e.target.value)} />
                 </div>
 
                 <div className="inputContainer">
                     <label>Apellido</label>
-                    <input type="text" placeholder='Ingresa tu apellido' value={apellido} onChange={(e) => setApellido(e.target.value)} required />
+                    <input type="text" placeholder='Ingresa tu apellido' value={apellido} onChange={(e) => setApellido(e.target.value)} />
                 </div>
 
                 <div className="inputContainer">
                     <label>Email</label>
-                    <input type="email" placeholder='Ingresa tu email' value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    <input type="email" placeholder='Ingresa tu email' value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
 
                 <div className="inputContainer">
                     <label>Contraseña</label>
-                    <input type="password" placeholder='Ingresa tu contraseña' value={password} onChange={(e) => setPassword(e.target.value)} required />
+                    <input type="password" placeholder='Ingresa tu contraseña' value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
 
-                <button type="submit" className='btnCreateAccount'>Crear cuenta</button>
+                <button type="submit" className='btnCreateAccount'>Registrarse</button>
             </form>
 
             <div className='redirect'>
