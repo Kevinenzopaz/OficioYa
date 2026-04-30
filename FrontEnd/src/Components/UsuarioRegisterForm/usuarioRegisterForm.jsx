@@ -1,6 +1,6 @@
 import './usuarioRegisterForm.css'
 import { useState } from 'react'
-import { registrarUsuario } from '../../Services/registerService'
+import { registrarUsuario } from '../../Services/usuarioService'
 import { toast } from 'react-toastify';
 
 export default function UsuarioRegisterForm() {
