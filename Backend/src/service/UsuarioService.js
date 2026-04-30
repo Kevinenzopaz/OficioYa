@@ -28,6 +28,33 @@ const crearUsuario = async (data) => {
     return usuarioResponse;
 }
 
+const loginUsuario = async (data) => {
+    const { email, password } = data;
+
+    if (!email || !password) {
+        throw new Error("Todos los campos son obligatorios");
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        throw new Error("El formato del email no es válido");
+    }
+
+    const usuario = await Usuario.findOne({ email })
+    if (!usuario || password !== usuario.password) {
+        throw new Error("Email o contraseña incorrectos");
+    }
+
+    return {
+        user: {
+            id: usuario._id,
+            email: usuario.email,
+            rol: usuario.rol
+        }
+    }
+}
+
 module.exports = {
-    crearUsuario
+    crearUsuario,
+    loginUsuario
 }
