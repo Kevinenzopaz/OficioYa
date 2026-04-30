@@ -1,12 +1,18 @@
+const cors = require('cors');
 const express = require('express');
 const mongoose = require('mongoose');
-
 const app = express();
+
+app.use(cors());
 app.use(express.json());
 
 // 🔗 RUTAS
 const trabajadorRoutes = require('../routes/trabajadorRoutes');
 app.use('/trabajador', trabajadorRoutes);
+
+// Rutas Usuario 
+const usuarioRoutes = require('../routes/UsuarioRoutes')
+app.use('/usuario', usuarioRoutes);
 
 // Conexión a MongoDB
 mongoose.connect('mongodb://localhost:27017/oficioYA');
