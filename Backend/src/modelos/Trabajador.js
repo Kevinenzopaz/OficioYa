@@ -7,6 +7,8 @@ const trabajadorSchema= new Schema({
     nombre:String,
     apellido:String,
     DNI:Number,
+    email:String,
+    contrasenia:String,
     oficio:{
         type:String,
         enum:OFICIOS
