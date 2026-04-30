@@ -14,8 +14,8 @@ app.use('/trabajador', trabajadorRoutes);
 const usuarioRoutes = require('../routes/UsuarioRoutes')
 app.use('/usuario', usuarioRoutes);
 //Rutas Servicio
-const servicioRoutes=require('../routes/ServicioRoutes')
-app.use('/servicio',servicioRoutes)
+const servicioRoutes = require('../routes/ServicioRoutes')
+app.use('/servicio', servicioRoutes)
 // Conexión a MongoDB
 mongoose.connect('mongodb://localhost:27017/oficioYA');
 

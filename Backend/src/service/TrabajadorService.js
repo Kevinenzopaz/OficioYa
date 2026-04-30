@@ -1,4 +1,5 @@
 const Trabajador = require('../modelos/Trabajador')
+const { OFICIOS } = require('../utils/ListaOficios')
 
 
 const crearTrabajador = async (data) => {
@@ -12,6 +13,11 @@ const crearTrabajador = async (data) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
         throw new Error("El formato del email no es válido");
+    }
+
+    const oficioValido = OFICIOS.includes(oficio);
+    if (!oficioValido) {
+        throw new Error("El oficio no es válido");
     }
 
     // Validar si el mail ya existe

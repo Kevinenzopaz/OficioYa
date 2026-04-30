@@ -3,6 +3,7 @@ import './trabajadorRegisterForm.css'
 import { useState } from 'react'
 import { crearTrabajador } from '../../Services/trabajadorService'
 import { toast } from 'react-toastify';
+import { OFICIOS } from '../../utils/oficios';
 
 export default function TrabajadorRegisterForm() {
 
@@ -59,6 +60,16 @@ export default function TrabajadorRegisterForm() {
                 </div>
 
                 <div className="worker-inputContainer">
+                    <label>Oficio</label>
+                    <select value={oficio} onChange={(e) => setOficio(e.target.value)}>
+                        <option value="">Seleccioná tu oficio</option>
+                        {OFICIOS.map((o) => (
+                            <option key={o} value={o}>{o.charAt(0).toUpperCase() + o.slice(1)}</option>
+                        ))}
+                    </select>
+                </div>
+
+                <div className="worker-inputContainer">
                     <label>Email</label>
                     <input type="email" placeholder='Ingresa tu email' value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
@@ -68,10 +79,6 @@ export default function TrabajadorRegisterForm() {
                     <input type="password" placeholder='Ingresa tu contraseña' value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
 
-                <div className="worker-inputContainer">
-                    <label>Oficio</label>
-                    <input type="text" placeholder='Ingresa tu oficio' value={oficio} onChange={(e) => setOficio(e.target.value)} />
-                </div>
 
                 <button type="submit" className='worker-btnCreateAccount'>Registrarse</button>
             </form>
