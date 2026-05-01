@@ -22,8 +22,8 @@ export default function RegisterPage() {
 
                 <div className="info-section">
                     <div className="toggle-header">
-                        <h2>¿Cómo querés unirte?</h2>
-                        <p>Elegí el tipo de cuenta que mejor describe tu rol en OficioYa</p>
+                        <h2>¡Bienvenido a OficioYa!</h2>
+                        <p>Elegí el tipo de cuenta que mejor describe tu rol para comenzar</p>
                     </div>
 
                     <div className="toggle-options">
@@ -44,7 +44,7 @@ export default function RegisterPage() {
                         </div>
 
                         <div
-                            className={`option-card ${formType === 'trabajador' ? 'active' : ''}`}
+                            className={`option-card-register ${formType === 'trabajador' ? 'active' : ''}`}
                             onClick={() => setFormType('trabajador')}
                         >
                             <div className="option-icon">
