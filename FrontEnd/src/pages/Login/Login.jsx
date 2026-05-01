@@ -17,7 +17,7 @@ export default function Login() {
 
           <div className="toggle-options">
             <div
-              className={`option-card ${loginType === 'usuario' ? 'active' : ''}`}
+              className={`option-card-login ${loginType === 'usuario' ? 'active' : ''}`}
               onClick={() => setLoginType('usuario')}
             >
               <div className="option-icon">
@@ -32,7 +32,7 @@ export default function Login() {
             </div>
 
             <div
-              className={`option-card ${loginType === 'trabajador' ? 'active' : ''}`}
+              className={`option-card-login ${loginType === 'trabajador' ? 'active' : ''}`}
               onClick={() => setLoginType('trabajador')}
             >
               <div className="option-icon">

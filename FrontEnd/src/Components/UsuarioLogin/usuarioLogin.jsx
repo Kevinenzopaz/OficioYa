@@ -69,11 +69,11 @@ export default function UsuarioLogin() {
                 </div>
 
 
-                <button type="submit" className='user-btnSignIn'>Iniciar Sesión</button>
+                <button type="submit" className='user-btnSignIn'>Ingresar</button>
             </form>
 
             <div className='user-redirect'>
-                <p>¿No tienes cuenta? <Link to='/register'>Registrate</Link></p>
+                <p>¿No tienes cuenta? <Link to='/'>Registrate</Link></p>
             </div>
         </div>
     );
