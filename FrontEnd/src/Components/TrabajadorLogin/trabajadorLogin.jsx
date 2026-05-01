@@ -1,5 +1,7 @@
 import './trabajadorLogin.css';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { loginTrabajador } from '../../Services/trabajadorService';
 
 export default function TrabajadorLogin() {
@@ -15,7 +17,7 @@ export default function TrabajadorLogin() {
         try {
             const data = { email, password };
             const result = await loginTrabajador(data);
-            console.log(result);
+            // Navigate('/Perfil')
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrió un error al iniciar sesión');
         }
@@ -57,7 +59,7 @@ export default function TrabajadorLogin() {
             </form>
 
             <div className='worker-redirect'>
-                <p>¿No tienes cuenta? <a href="">Registrate</a></p>
+                <p>¿No tienes cuenta? <Link to='/register'>Registrate</Link></p>
             </div>
         </div>
     );

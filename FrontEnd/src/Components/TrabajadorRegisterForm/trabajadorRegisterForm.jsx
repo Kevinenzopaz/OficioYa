@@ -1,6 +1,8 @@
 
 import './trabajadorRegisterForm.css'
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { crearTrabajador } from '../../Services/trabajadorService'
 import { toast } from 'react-toastify';
 import { OFICIOS } from '../../utils/oficios';
@@ -14,6 +16,8 @@ export default function TrabajadorRegisterForm() {
     const [oficio, setOficio] = useState('');
     const [errorMessage, setErrorMessage] = useState('')
 
+    const navigate = useNavigate();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setErrorMessage('')
@@ -23,7 +27,7 @@ export default function TrabajadorRegisterForm() {
             const response = await crearTrabajador(data);
             toast.success(response.message || 'Trabajador registrado exitosamente');
             resetForm();
-            // Redirigir al login
+            navigate('/login');
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrio un error al registrar el trabajador')
         }
@@ -84,7 +88,7 @@ export default function TrabajadorRegisterForm() {
             </form>
 
             <div className='worker-redirect'>
-                <p>¿Ya tienes cuenta? <a href="">Inicia Sesión</a></p>
+                <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
             </div>
         </div>
     );
