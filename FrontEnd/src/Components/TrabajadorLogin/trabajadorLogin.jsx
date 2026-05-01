@@ -59,7 +59,7 @@ export default function TrabajadorLogin() {
             </form>
 
             <div className='worker-redirect'>
-                <p>¿No tienes cuenta? <Link to='/register'>Registrate</Link></p>
+                <p>¿No tienes cuenta? <Link to='/'>Registrate</Link></p>
             </div>
         </div>
     );

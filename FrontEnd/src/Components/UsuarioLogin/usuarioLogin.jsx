@@ -1,6 +1,6 @@
 import './usuarioLogin.css';
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { loginUsuario } from '../../Services/usuarioService';
 
@@ -9,6 +9,8 @@ export default function UsuarioLogin() {
     const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [emptyFields, setEmptyFields] = useState([]);
+
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -28,7 +30,7 @@ export default function UsuarioLogin() {
         try {
             const data = { email, password };
             const response = await loginUsuario(data);
-            // Navigate('/Home')
+            navigate('/home')
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrio un error al iniciar sesión');
         }

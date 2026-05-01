@@ -5,6 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import './App.css'
 import Login from './pages/Login/Login';
 import RegisterPage from './pages/ResgisterPage/registerPage'
+import Home from './pages/Home/Home'
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={<RegisterPage />}></Route>
         <Route path="/login" element={<Login />}></Route>
+        <Route path="/home" element={<Home />}></Route>
       </Routes>
 
       <ToastContainer position="top-right" autoClose={3000} />
