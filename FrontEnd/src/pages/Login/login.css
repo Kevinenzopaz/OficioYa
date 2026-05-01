@@ -11,7 +11,6 @@
     font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* Usamos las mismas clases exactas de la página de registro para mantener consistencia */
 .unified-glass-panel {
     background: rgba(30, 41, 59, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -33,7 +32,6 @@
     max-width: 55%;
 }
 
-/* Limpiamos los fondos de los componentes hijos para que se integren al panel */
 .unified-glass-panel .user-loginContainer,
 .unified-glass-panel .worker-loginContainer {
     background: transparent;
@@ -94,7 +92,7 @@
     background: rgba(15, 23, 42, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.1);
     border-radius: 12px;
-    padding: 16px 20px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     gap: 16px;
@@ -161,7 +159,6 @@
 
 @media (max-width: 900px) {
     .unified-glass-panel {
-        /* Mantenemos el selector de info arriba en móviles */
         flex-direction: column;
         max-width: 500px;
     }
@@ -177,5 +174,73 @@
         height: 1px;
         background: linear-gradient(to right, rgba(255, 255, 255, 0.0), rgba(255, 255, 255, 0.1) 20%, rgba(255, 255, 255, 0.1) 80%, rgba(255, 255, 255, 0.0));
         margin: 0 20px;
+    }
+
+    .unified-glass-panel .user-titleForm,
+    .unified-glass-panel .worker-titleForm,
+    .unified-glass-panel .user-subTitleForm,
+    .unified-glass-panel .worker-subTitleForm {
+        text-align: center;
+    }
+
+    .unified-glass-panel .user-loginContainer,
+    .unified-glass-panel .worker-loginContainer {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+
+    .user-loginForm,
+    .worker-loginForm {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .toggle-options {
+        flex-direction: row;
+        gap: 0;
+        background: rgba(30, 58, 138, 0.5);
+        border-radius: 8px;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .option-card {
+        flex: 1;
+        justify-content: center;
+        border: none;
+        border-radius: 0;
+        padding: 12px 10px;
+        background: transparent;
+    }
+
+    .option-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+    }
+
+    .option-card.active {
+        background: #60a5fa;
+        box-shadow: none;
+    }
+
+    .option-icon,
+    .option-info p,
+    .radio-indicator {
+        display: none;
+    }
+
+    .option-info h3 {
+        margin: 0;
+        font-size: 0.95rem;
+        text-align: center;
+        text-transform: capitalize;
+    }
+
+    .option-card.active .option-info h3 {
+        color: #0f172a;
+        font-weight: 700;
     }
 }
