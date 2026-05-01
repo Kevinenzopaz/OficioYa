@@ -1,5 +1,7 @@
 import './usuarioRegisterForm.css'
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { registrarUsuario } from '../../Services/usuarioService'
 import { toast } from 'react-toastify';
 
@@ -11,6 +13,8 @@ export default function UsuarioRegisterForm() {
     const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
+    const navigate = useNavigate();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -20,7 +24,7 @@ export default function UsuarioRegisterForm() {
             const response = await registrarUsuario(data);
             toast.success(response.message || "Registro exitoso");
             resetForm();
-            // Redirigir al login
+            navigate('/login');
         } catch (error) {
             setErrorMessage(error.message || "Ocurrió un error al registrar el usuario");
         }
@@ -69,7 +73,7 @@ export default function UsuarioRegisterForm() {
             </form>
 
             <div className='user-redirect'>
-                <p>¿Ya tienes cuenta? <a href="">Inicia Sesión</a></p>
+                <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
             </div>
         </div>
     )

@@ -1,5 +1,7 @@
 import './usuarioLogin.css';
 import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { loginUsuario } from '../../Services/usuarioService';
 
 export default function UsuarioLogin() {
@@ -26,7 +28,7 @@ export default function UsuarioLogin() {
         try {
             const data = { email, password };
             const response = await loginUsuario(data);
-            console.log(response);
+            // Navigate('/Home')
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrio un error al iniciar sesión');
         }
@@ -71,7 +73,7 @@ export default function UsuarioLogin() {
             </form>
 
             <div className='user-redirect'>
-                <p>¿No tienes cuenta? <a href="">Registrate</a></p>
+                <p>¿No tienes cuenta? <Link to='/register'>Registrate</Link></p>
             </div>
         </div>
     );
