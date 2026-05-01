@@ -1,7 +1,7 @@
 const API_URL = 'http://localhost:3000/usuario';
 
 export const registrarUsuario = async (usuario) => {
-    const response = await fetch(`${API_URL}/registrar`, {
+    const response = await fetch(`${API_URL}/crear`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
