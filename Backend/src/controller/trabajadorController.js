@@ -14,15 +14,19 @@ async function crearTrabajador(req, res) {
     }
 };
 
-const login = async (req, res) => {
+async function loginTrabajador(req, res) {
     try {
-        const result = await trabajadorService.login(req.body);
-        res.json(result);
+        const data = req.body;
+        const result = await trabajadorService.login(data);
+        res.status(200).json({
+            message: "Login exitoso",
+            usuario: result
+        });
     } catch (error) {
         res.status(401).json({ error: error.message });
     }
 };
 module.exports = {
     crearTrabajador,
-    login,
+    loginTrabajador,
 };

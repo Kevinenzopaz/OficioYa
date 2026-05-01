@@ -37,12 +37,19 @@ const crearTrabajador = async (data) => {
 
 const login = async (data) => {
     const { email, password } = data;
-    const user = await Trabajador.findOne({ email });
-    if (!user) {
-        throw new Error("Email incorrecto");
+
+    if (!email || !password) {
+        throw new Error("Todos los campos son obligatorios");
     }
-    if (password !== user.password) {
-        throw new Error("contraseña incorrecta");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        throw new Error("El formato del email no es válido");
+    }
+
+    const trabajador = await Trabajador.findOne({ email });
+    if (!trabajador || password !== trabajador.password) {
+        throw new Error("Email o contraseña incorrectos");
     }
 
     /*generar token
@@ -56,13 +63,15 @@ const login = async (data) => {
     );*/
 
     return {
-        user: {
-            id: user._id,
-            email: user.email,
-            role: user.role
+        trabajador: {
+            id: trabajador._id,
+            email: trabajador.email,
+            rol: trabajador.rol
         }
     };
-}; module.exports = {
+};
+
+module.exports = {
     crearTrabajador,
     login
 }

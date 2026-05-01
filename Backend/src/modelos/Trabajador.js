@@ -12,7 +12,7 @@ const trabajadorSchema = new Schema({
         type: String,
         enum: OFICIOS
     },
-    role: {
+    rol: {
         type: String,
         enum: ROL,
         default: "trabajador"
