@@ -67,8 +67,8 @@ export default function TrabajadorRegisterForm() {
                     <label>Oficio</label>
                     <select value={oficio} onChange={(e) => setOficio(e.target.value)}>
                         <option value="">Seleccioná tu oficio</option>
-                        {OFICIOS.map((o) => (
-                            <option key={o} value={o}>{o.charAt(0).toUpperCase() + o.slice(1)}</option>
+                        {OFICIOS.map((ofi) => (
+                            <option key={ofi} value={ofi}>{ofi.charAt(0).toUpperCase() + ofi.slice(1)}</option>
                         ))}
                     </select>
                 </div>

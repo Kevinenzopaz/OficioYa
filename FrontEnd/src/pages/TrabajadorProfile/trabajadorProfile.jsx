@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './trabajadorProfile.css';
-import obtenerOficios from '../../services/oficioService.js';
-import crearServicio from '../../services/servicioService.js';
+import obtenerOficios from '../../Services/oficioService.js';
+import { crearServicio } from '../../Services/servicioService.js';
 import { toast } from 'react-toastify';
 
 export default function TrabajadorProfile() {
@@ -44,7 +44,7 @@ export default function TrabajadorProfile() {
     e.preventDefault();
 
     if (!formData.titulo || !formData.descripcion) {
-      return toast.warning("Completa todos los campos");
+      return toast.warning("Por favor, complete todos los campos obligatorios");
     }
 
     try {
@@ -56,7 +56,7 @@ export default function TrabajadorProfile() {
 
       await crearServicio(payload);
 
-      toast.success("Servicio creado correctamente ");
+      toast.success("Servicio publicado correctamente");
       setShowModal(false);
 
       setFormData({
@@ -74,7 +74,7 @@ export default function TrabajadorProfile() {
     <div className="profile-container">
       <header className="profile-header">
         <div className="profile-info">
-          <div className="avatar-placeholder"></div>    
+          <div className="avatar-placeholder"></div>
           <h2>Juan Pérez</h2>
           <p>Especialista en Oficios</p>
         </div>
@@ -82,7 +82,7 @@ export default function TrabajadorProfile() {
 
       <main className="profile-content">
         <button className="btn-add-service" onClick={toggleModal}>
-          Dar de alta servicio
+          Publicar servicio
         </button>
 
         <section className="my-services">
@@ -100,11 +100,11 @@ export default function TrabajadorProfile() {
             <h2>Nuevo Servicio</h2>
 
             <form className="service-form" onSubmit={handleSubmit}>
-              
+
               <label>Selecciona tu oficio</label>
-              <select 
-                name="titulo" 
-                value={formData.titulo} 
+              <select
+                name="titulo"
+                value={formData.titulo}
                 onChange={handleChange}
               >
                 <option value="">Seleccionar oficio</option>
@@ -116,7 +116,7 @@ export default function TrabajadorProfile() {
               </select>
 
               <label>Descripción del servicio</label>
-              <textarea 
+              <textarea
                 name="descripcion"
                 value={formData.descripcion}
                 onChange={handleChange}
@@ -129,7 +129,7 @@ export default function TrabajadorProfile() {
                   Cancelar
                 </button>
                 <button type="submit" className="btn-submit">
-                  Dar de Alta
+                  Publicar servicio
                 </button>
               </div>
 

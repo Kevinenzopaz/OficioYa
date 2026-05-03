@@ -31,6 +31,16 @@ const crearServicio = async (data) => {
     return result;
 };
 
+const obtenerServicios = async () => {
+    try {
+        const servicios = await Servicio.find();
+        return servicios;
+    } catch (error) {
+        throw new Error("Error al obtener servicios");
+    }
+}
+
 module.exports = {
-    crearServicio
+    crearServicio,
+    obtenerServicios
 };

@@ -10,6 +10,8 @@ export default function TrabajadorLogin() {
     const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
+    const navigate = useNavigate(); 
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -17,7 +19,7 @@ export default function TrabajadorLogin() {
         try {
             const data = { email, password };
             const result = await loginTrabajador(data);
-            // Navigate('/Perfil')
+            navigate('/trabajadorProfile')
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrió un error al iniciar sesión');
         }

@@ -2,7 +2,7 @@ const API_URL = "http://localhost:3000/servicio";
 
 
 
- async function crearServicio(servicio) {
+async function crearServicio(servicio) {
     const response = await fetch(`${API_URL}/crear`, {
         method: 'POST',
         headers: {
@@ -20,4 +20,10 @@ const API_URL = "http://localhost:3000/servicio";
     return data;
 }
 
-export default crearServicio
+async function obtenerServicios() {
+    const response = await fetch(`${API_URL}/`);
+    const data = await response.json();
+    return data;
+}
+
+export { crearServicio, obtenerServicios }
