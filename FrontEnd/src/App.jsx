@@ -6,6 +6,7 @@ import './App.css'
 import Login from './pages/Login/Login';
 import RegisterPage from './pages/ResgisterPage/registerPage'
 import Home from './pages/Home/Home'
+import TrabajadorProfile from './pages/TrabajadorProfile/trabajadorProfile';
 
 function App() {
 
@@ -15,6 +16,8 @@ function App() {
         <Route path="/" element={<RegisterPage />}></Route>
         <Route path="/login" element={<Login />}></Route>
         <Route path="/home" element={<Home />}></Route>
+        <Route path="/trabajadorProfile" element={<TrabajadorProfile />}></Route>
+
       </Routes>
 
       <ToastContainer position="top-right" autoClose={3000} />
