@@ -1,29 +1,16 @@
-const API_URL = "http://localhost:3000/servicio";
+import apiFetch from "./apiClient";
 
-
+const API_URL = "/servicio";
 
 async function crearServicio(servicio) {
-    const response = await fetch(`${API_URL}/crear`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(servicio)
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.error || 'Error al crear el servicio');
-    }
-
-    return data;
+  return await apiFetch(`${API_URL}/crear`, {
+    method: "POST",
+    body: JSON.stringify(servicio),
+  });
 }
 
 async function obtenerServicios() {
-    const response = await fetch(`${API_URL}/`);
-    const data = await response.json();
-    return data;
+  return await apiFetch(`${API_URL}/`);
 }
 
-export { crearServicio, obtenerServicios }
+export { crearServicio, obtenerServicios };
