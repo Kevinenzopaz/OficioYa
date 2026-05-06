@@ -3,7 +3,7 @@ export const OFICIOS = [
   "plomero",
   "carpintero",
   "pintor",
-  "alabanil",
+  "albanil",
   "gasista",
   "techista",
   "tecnico"

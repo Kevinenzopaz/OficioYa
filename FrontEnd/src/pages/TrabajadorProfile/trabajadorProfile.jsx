@@ -13,6 +13,13 @@ export default function TrabajadorProfile() {
     descripcion: ''
   });
 
+  //Simular Datos del trabajador logueado
+  const [trabajadorData, setTrabajadorData] = useState({
+    nombre: "Juan",
+    apellido: "Pérez",
+    oficio: "electricista" 
+  });
+  // mas que nada porque no esta conectado el jwt al contexto global de react  
   const trabajadorId = 123;
 
   const toggleModal = () => {
@@ -74,9 +81,11 @@ export default function TrabajadorProfile() {
     <div className="profile-container">
       <header className="profile-header">
         <div className="profile-info">
-          <div className="avatar-placeholder"></div>
-          <h2>Juan Pérez</h2>
-          <p>Especialista en Oficios</p>
+         <div className="avatar-placeholder"></div>
+          <h2>{trabajadorData.nombre} {trabajadorData.apellido}</h2>
+          <p className="trabajador-badge-oficio">
+             {trabajadorData.oficio.charAt(0).toUpperCase() + trabajadorData.oficio.slice(1)}
+          </p>
         </div>
       </header>
 
