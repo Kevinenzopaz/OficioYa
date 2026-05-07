@@ -13,4 +13,8 @@ async function obtenerServicios() {
   return await apiFetch(`${API_URL}/`);
 }
 
-export { crearServicio, obtenerServicios };
+async function obtenerServiciosPorTrabajador(id) {
+  return await apiFetch(`${API_URL}/trabajador/${id}`);
+}
+
+export { crearServicio, obtenerServicios, obtenerServiciosPorTrabajador };

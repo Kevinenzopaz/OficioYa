@@ -3,6 +3,7 @@ import './trabajadorProfile.css';
 import obtenerOficios from '../../Services/oficioService.js';
 import { crearServicio } from '../../Services/servicioService.js';
 import { toast } from 'react-toastify';
+import { Link } from 'react-router-dom';
 
 export default function TrabajadorProfile() {
   const [showModal, setShowModal] = useState(false);
@@ -83,9 +84,13 @@ export default function TrabajadorProfile() {
         <div className="profile-info">
          <div className="avatar-placeholder"></div>
           <h2>{trabajadorData.nombre} {trabajadorData.apellido}</h2>
-          <p className="trabajador-badge-oficio">
-             {trabajadorData.oficio.charAt(0).toUpperCase() + trabajadorData.oficio.slice(1)}
-          </p>
+          <Link 
+              to={`/trabajador/${trabajadorId}/servicios`} 
+              className="trabajador-badge-oficio"
+              style={{ textDecoration: 'none', color: 'inherit' }}
+          >
+            {trabajadorData.oficio.charAt(0).toUpperCase() + trabajadorData.oficio.slice(1)}
+    </Link>
         </div>
       </header>
 

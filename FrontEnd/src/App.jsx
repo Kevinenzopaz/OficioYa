@@ -7,6 +7,7 @@ import Login from './pages/Login/Login';
 import RegisterPage from './pages/ResgisterPage/registerPage'
 import Home from './pages/Home/Home'
 import TrabajadorProfile from './pages/TrabajadorProfile/trabajadorProfile';
+import ServiciosTrabajador from './pages/ServiciosTrabajador/ServiciosTrabajador';
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
         <Route path="/login" element={<Login />}></Route>
         <Route path="/home" element={<Home />}></Route>
         <Route path="/trabajadorProfile" element={<TrabajadorProfile />}></Route>
+        <Route path="/trabajador/:id/servicios" element={<ServiciosTrabajador />} />
 
       </Routes>
 

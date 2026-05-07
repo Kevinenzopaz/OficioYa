@@ -1,6 +1,6 @@
 const Trabajador = require('../modelos/Trabajador')
 const { OFICIOS } = require('../utils/ListaOficios')
-
+const jwt = require('jsonwebtoken');
 
 const crearTrabajador = async (data) => {
 
@@ -52,22 +52,23 @@ const login = async (data) => {
         throw new Error("Email o contraseña incorrectos");
     }
 
-    /*generar token
+    //generar token
     const token = jwt.sign(
         {
-            userId: user._id,
-            role: user.role
+            userId: trabajador._id,  // Aca cambie de user a trabajador
+            role: trabajador.rol     
         },
-        "secreto", // después lo pasás a .env
+        "secreto", //esto va en variables de entorno (.env)
         { expiresIn: "1h" }
-    );*/
+    );
 
     return {
         trabajador: {
             id: trabajador._id,
             email: trabajador.email,
             rol: trabajador.rol
-        }
+        },
+        token: token
     };
 };
 

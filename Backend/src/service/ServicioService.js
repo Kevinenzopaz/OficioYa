@@ -40,7 +40,17 @@ const obtenerServicios = async () => {
     }
 }
 
+const obtenerServiciosPorTrabajador = async (trabajadorId) => {
+    try {
+        const servicios = await Servicio.find({ trabajadorId: trabajadorId });
+        return servicios;
+    } catch (error) {
+        throw new Error("Error al obtener los servicios del trabajador");
+    }
+}
+
 module.exports = {
     crearServicio,
-    obtenerServicios
+    obtenerServicios,
+    obtenerServiciosPorTrabajador
 };
