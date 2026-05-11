@@ -16,15 +16,18 @@ const crearServicio = async (data) => {
         throw new Error("La descripcion debe tener al menos 10 caracteres");
     }
 
-    if (trabajadorId === undefined || typeof trabajadorId !== "number") {
-        throw new Error("El trabajadorId debe ser un número válido");
+    if (trabajadorId === undefined || trabajadorId === null || trabajadorId === "") {
+        throw new Error("El trabajadorId es obligatorio");
     }
-
+    
+    if (typeof trabajadorId !== "string" && typeof trabajadorId !== "number") {
+        throw new Error("El trabajadorId debe ser un identificador válido");
+    }
 
     const servicio = new Servicio({
         titulo,
         descripcion,
-        trabajadorId
+        trabajadorId: String(trabajadorId)
     });
 
     const result = await servicio.save();

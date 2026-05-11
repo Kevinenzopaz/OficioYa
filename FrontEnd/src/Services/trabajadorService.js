@@ -21,3 +21,28 @@ export const loginTrabajador = async (trabajador) => {
 
   return data;
 };
+
+  export const obtenerTrabajadores = async () => {
+    return await apiFetch(`${API_URL}/getTrabajadores`, {
+      method: "GET",
+    });
+  };
+  
+  export const obtenerTrabajadorPorId = async (id) => {
+    return await apiFetch(`${API_URL}/${id}`, {
+      method: "GET",
+    });
+  };
+  
+  export const obtenerTrabajadorActual = async () => {
+    return await apiFetch(`${API_URL}/me`, {
+      method: "GET",
+    });
+  };
+  
+  export const actualizarTrabajador = async (id, trabajador) => {
+    return await apiFetch(`${API_URL}/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(trabajador),
+    });
+};

@@ -93,7 +93,8 @@
 }
 
 .service-form select, 
-.service-form textarea {
+.service-form textarea,
+.service-form input {
   padding: 12px;
   margin-bottom: 20px;
   border: 1px solid #ddd;

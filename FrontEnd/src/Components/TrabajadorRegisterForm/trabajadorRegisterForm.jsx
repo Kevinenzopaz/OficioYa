@@ -88,7 +88,7 @@ export default function TrabajadorRegisterForm() {
             </form>
 
             <div className='worker-redirect'>
-                <p>¿Ya tienes cuenta? <Link to='/'>Inicia Sesión</Link></p>
+            <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
             </div>
         </div>
     );

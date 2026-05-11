@@ -3,11 +3,12 @@ const { Schema } = mongoose;
 const { OFICIOS } = require('../utils/ListaOficios');
 
 const servicioSchema = new Schema({
-    titulo:{type:String,
-        enum:OFICIOS
+    titulo: {
+        type: String,
+        enum: OFICIOS
     },
-    descripcion:String,
-    trabajadorId:Number
+    descripcion: String,
+    trabajadorId: String
 })
 
 const Servicio = mongoose.model('Servicio', servicioSchema);
