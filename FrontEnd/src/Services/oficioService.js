@@ -1,15 +1,9 @@
-const API_URL = "http://localhost:3000/oficios";
- async function obtenerOficios(){
-    const response = await fetch(`${API_URL}/getOficios`, {
-        method: 'GET'
-    });
+import apiFetch from "./apiClient";
 
-    const data = await response.json();
+const API_URL = "/oficios";
 
-    if (!response.ok) {
-        throw new Error(data.error || 'Error al obtener los oficios');
-    }
+async function obtenerOficios() {
+  return await apiFetch(`${API_URL}/getOficios`);
+}
 
-    return data;
-};
-export default obtenerOficios
+export default obtenerOficios;

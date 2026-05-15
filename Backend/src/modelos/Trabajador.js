@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 const { Schema } = mongoose
 
-const OFICIOS = ["electricista", "plomero", "carpintero", "pintor", "alabanil", "gasista", "techista", "tecnico"]
+const OFICIOS = ["electricista", "plomero", "carpintero", "pintor", "albanil", "gasista", "techista", "tecnico"]
 const ROL = ["trabajador"]
 const trabajadorSchema = new Schema({
     nombre: String,

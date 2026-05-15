@@ -93,7 +93,8 @@
 }
 
 .service-form select, 
-.service-form textarea {
+.service-form textarea,
+.service-form input {
   padding: 12px;
   margin-bottom: 20px;
   border: 1px solid #ddd;
@@ -126,4 +127,14 @@
   border-radius: 10px;
   font-weight: bold;
   cursor: pointer;
+}
+
+.trabajador-badge-oficio {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
 }

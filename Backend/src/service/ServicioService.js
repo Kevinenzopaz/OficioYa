@@ -1,5 +1,6 @@
 const Servicio = require("../modelos/Servicio.js");
 const { OFICIOS } = require("../utils/ListaOficios");
+const Trabajador = require('../modelos/Trabajador');
 
 const crearServicio = async (data) => {
     const { titulo, descripcion, trabajadorId } = data;
@@ -16,15 +17,18 @@ const crearServicio = async (data) => {
         throw new Error("La descripcion debe tener al menos 10 caracteres");
     }
 
-    if (trabajadorId === undefined || typeof trabajadorId !== "number") {
-        throw new Error("El trabajadorId debe ser un número válido");
+    if (trabajadorId === undefined || trabajadorId === null || trabajadorId === "") {
+        throw new Error("El trabajadorId es obligatorio");
     }
-
+    
+    if (typeof trabajadorId !== "string" && typeof trabajadorId !== "number") {
+        throw new Error("El trabajadorId debe ser un identificador válido");
+    }
 
     const servicio = new Servicio({
         titulo,
         descripcion,
-        trabajadorId
+        trabajadorId: String(trabajadorId)
     });
 
     const result = await servicio.save();
@@ -34,13 +38,37 @@ const crearServicio = async (data) => {
 const obtenerServicios = async () => {
     try {
         const servicios = await Servicio.find();
-        return servicios;
+
+        const serviciosConTrabajador = await Promise.all(servicios.map(async (servicio) => {
+            const trabajador = await Trabajador.findById(servicio.trabajadorId);
+            
+            return {
+                ...servicio.toObject(),
+                trabajador: trabajador ? {
+                    nombre: trabajador.nombre,
+                    apellido: trabajador.apellido,
+                    oficio: trabajador.oficio
+                } : null
+            };
+        }));
+
+        return serviciosConTrabajador;
     } catch (error) {
         throw new Error("Error al obtener servicios");
     }
 }
 
+const obtenerServiciosPorTrabajador = async (trabajadorId) => {
+    try {
+        const servicios = await Servicio.find({ trabajadorId: trabajadorId });
+        return servicios;
+    } catch (error) {
+        throw new Error("Error al obtener los servicios del trabajador");
+    }
+}
+
 module.exports = {
     crearServicio,
-    obtenerServicios
+    obtenerServicios,
+    obtenerServiciosPorTrabajador
 };

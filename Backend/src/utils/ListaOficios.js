@@ -3,7 +3,7 @@ const OFICIOS = [
   "plomero",
   "carpintero",
   "pintor",
-  "albañil",
+  "albanil",
   "gasista",
   "techista",
   "tecnico"
