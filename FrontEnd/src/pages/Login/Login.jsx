@@ -3,9 +3,10 @@ import UsuarioLogin from '../../Components/UsuarioLogin/usuarioLogin';
 import TrabajadorLogin from '../../Components/TrabajadorLogin/trabajadorLogin';
 import './login.css';
 
+
 export default function Login() {
   const [loginType, setLoginType] = useState('usuario');
-
+  
   return (
     <div className="login-page-container">
       <div className="unified-glass-panel">

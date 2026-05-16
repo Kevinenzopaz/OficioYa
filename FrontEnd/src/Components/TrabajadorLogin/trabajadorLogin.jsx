@@ -1,11 +1,14 @@
 import './trabajadorLogin.css';
-import { useState } from 'react';
+import { use, useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { loginTrabajador } from '../../Services/trabajadorService';
 
-export default function TrabajadorLogin() {
+import { UserContext} from '../../context/trabajadorContext';
 
+
+export default function TrabajadorLogin() {
+     const {contextData,setContextData}=useContext(UserContext)
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
@@ -19,7 +22,10 @@ export default function TrabajadorLogin() {
         try {
             const data = { email, password };
             const result = await loginTrabajador(data);
+            console.log(result)
+            setContextData(result)
             navigate('/trabajadorProfile')
+
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrió un error al iniciar sesión');
         }

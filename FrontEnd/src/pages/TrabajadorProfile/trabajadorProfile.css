@@ -1,140 +1,162 @@
 :root {
-  --primary-blue: #1e63d8;
-  --bg-light: #f4f7fe;
-  --white: #ffffff;
-  --text-dark: #333333;
-  --accent-yellow: #ffcc00; /* Color llamativo para el botón de acción */
+  --primary-gradient: linear-gradient(135deg, #0047AB 0%, #0072FF 100%);
+  --surface: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
 }
 
-.profile-container {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--bg-light);
+.mobile-profile-container {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface);
   min-height: 100vh;
+  padding-bottom: 80px;
+  font-family: 'Noto Serif', serif;
 }
 
-/* Header Estilo Mobile */
-.profile-header {
-  background: linear-gradient(180deg, var(--primary-blue) 0%, #3a86ff 100%);
-  color: var(--white);
-  padding: 40px 20px;
+.app-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-hero {
   text-align: center;
-  border-bottom-left-radius: 30px;
-  border-bottom-right-radius: 30px;
+  padding: 2rem;
+  background: white;
+  margin: 1rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 100px;
+  margin: 0 auto 1.5rem;
 }
 
 .avatar-placeholder {
-  width: 90px;
-  height: 90px;
-  background-color: rgba(255,255,255,0.3);
+  width: 100px;
+  height: 100px;
+  background: #e2e8f0;
   border-radius: 50%;
-  margin: 0 auto 15px;
-  border: 3px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Botón Principal */
-.btn-add-service {
-  display: block;
-  width: 80%;
-  margin: 30px auto;
-  padding: 15px;
-  background-color: var(--accent-yellow);
-  color: #000;
+.status-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #0047AB;
+  color: white;
+  border-radius: 50%;
+  padding: 4px;
+  border: 2px solid white;
+}
+
+.btn-edit-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.75rem;
+  background: #0047AB;
+  color: white;
   border: none;
-  border-radius: 15px;
-  font-weight: bold;
-  font-size: 1rem;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-top: 1.5rem;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
-  transition: transform 0.2s;
 }
 
-.btn-add-service:active {
-  transform: scale(0.95);
+.tab-nav {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  margin: 0 1rem;
+  border-radius: 12px;
+  padding: 0.5rem;
 }
 
-/* Modal centrado en pantalla */
+.tab-item {
+  background: none;
+  border: none;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tab-item.active {
+  color: #0047AB;
+  border-bottom: 2px solid #0047AB;
+}
+
+.btn-add-service {
+  width: calc(100% - 2rem);
+  margin: 1rem;
+  padding: 1rem;
+  border: 2px dashed #0047AB;
+  background: #f0f7ff;
+  color: #0047AB;
+  border-radius: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.service-card-gradient {
+  background: var(--primary-gradient);
+  color: white;
+  margin: 0.75rem 1rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 71, 171, 0.2);
+}
+
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6);
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 1000;
+  justify-content: center;
+  z-index: 100;
 }
 
 .modal-content {
-  background-color: var(--white);
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
   width: 90%;
   max-width: 400px;
-  padding: 30px;
-  border-radius: 25px;
-  animation: fadeIn 0.3s ease-out;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.modal-content input, .modal-content textarea, .modal-content select {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
 }
 
-/* Formulario dentro del modal */
-.service-form {
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: white;
   display: flex;
-  flex-direction: column;
-}
-
-.service-form label {
-  margin-bottom: 8px;
-  font-weight: 600;
-  color: var(--text-dark);
-}
-
-.service-form select, 
-.service-form textarea,
-.service-form input {
-  padding: 12px;
-  margin-bottom: 20px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background-color: #fafafa;
-  font-size: 1rem;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.btn-cancel {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  background: #eee;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.btn-submit {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  background: var(--primary-blue);
-  color: white;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.trabajador-badge-oficio {
-  display: inline-block;
-  background-color: rgba(255, 255, 255, 0.2);
-  padding: 5px 15px;
-  border-radius: 20px;
-  font-weight: 600;
-  margin-top: 8px;
-  letter-spacing: 0.5px;
+  justify-content: space-around;
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
 }

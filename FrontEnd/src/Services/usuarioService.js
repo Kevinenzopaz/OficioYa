@@ -14,7 +14,7 @@ export const registrarUsuario = async (usuario) => {
     if (!response.ok) {
         throw new Error(data.error || 'Error al registrar al usuario');
     }
-
+   
     return data;
 }
 
