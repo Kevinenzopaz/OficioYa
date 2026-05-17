@@ -1,0 +1,168 @@
+:root {
+  --primary-blue: #1e63d8;
+  --bg-light: #f4f7fe;
+  --white: #ffffff;
+  --text-dark: #333333;
+  --accent-yellow: #ffcc00; /* Color llamativo para el botón de acción */
+}
+
+/* Clases viejas de header borradas, usamos las de PerfilPublico */
+
+/* Botón Nuevo Publicar Servicio */
+.btn-add-service-new {
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-add-service-new:hover {
+  background-color: #1e4670;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Modal centrado en pantalla */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--white);
+  width: 90%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 25px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Formulario dentro del modal */
+.service-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-form label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.service-form select, 
+.service-form textarea,
+.service-form input {
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fafafa;
+  font-size: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #eee;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-submit {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: var(--primary-blue);
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.trabajador-badge-oficio {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* Grid de checkboxes para selección de oficios */
+.oficios-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.oficios-scroll-area {
+  max-height: 38vh;
+  overflow-y: auto;
+  padding-right: 6px;
+  margin-bottom: 20px;
+  overscroll-behavior: contain;
+}
+
+.oficio-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #334155;
+  transition: all 0.2s ease;
+  background-color: #fafafa;
+}
+
+.oficio-checkbox-item:hover {
+  border-color: #93c5fd;
+  background-color: #f0f7ff;
+}
+
+.oficio-checkbox-item.selected {
+  border-color: var(--primary-blue);
+  background-color: #eff6ff;
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+
+.oficio-checkbox-item input[type="checkbox"] {
+  accent-color: var(--primary-blue);
+  width: 16px;
+  height: 16px;
+}

@@ -1,11 +1,11 @@
 
 import './trabajadorRegisterForm.css'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { crearTrabajador } from '../../Services/trabajadorService'
 import { toast } from 'react-toastify';
-import { OFICIOS } from '../../utils/oficios';
+import getOficios from '../../Services/oficioService';
 
 export default function TrabajadorRegisterForm() {
 
@@ -15,8 +15,21 @@ export default function TrabajadorRegisterForm() {
     const [password, setPassword] = useState('');
     const [oficio, setOficio] = useState('');
     const [errorMessage, setErrorMessage] = useState('')
+    const [oficiosDisponibles, setOficiosDisponibles] = useState([]);
 
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const cargarOficios = async () => {
+            try {
+                const data = await getOficios();
+                setOficiosDisponibles(data);
+            } catch (error) {
+                console.error('Error al cargar oficios:', error);
+            }
+        };
+        cargarOficios();
+    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -67,8 +80,8 @@ export default function TrabajadorRegisterForm() {
                     <label>Oficio</label>
                     <select value={oficio} onChange={(e) => setOficio(e.target.value)}>
                         <option value="">Seleccioná tu oficio</option>
-                        {OFICIOS.map((ofi) => (
-                            <option key={ofi} value={ofi}>{ofi.charAt(0).toUpperCase() + ofi.slice(1)}</option>
+                        {oficiosDisponibles.map((ofi) => (
+                            <option key={ofi._id} value={ofi.titulo}>{ofi.titulo.charAt(0).toUpperCase() + ofi.titulo.slice(1)}</option>
                         ))}
                     </select>
                 </div>
@@ -88,7 +101,7 @@ export default function TrabajadorRegisterForm() {
             </form>
 
             <div className='worker-redirect'>
-            <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
+                <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
             </div>
         </div>
     );

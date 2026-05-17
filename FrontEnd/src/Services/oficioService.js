@@ -2,8 +2,8 @@ import apiFetch from "./apiClient";
 
 const API_URL = "/oficios";
 
-async function obtenerOficios() {
-  return await apiFetch(`${API_URL}/getOficios`);
+export async function getOficios() {
+    return await apiFetch(`${API_URL}`);
 }
 
-export default obtenerOficios;
+export default getOficios;

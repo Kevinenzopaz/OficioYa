@@ -1,7 +1,29 @@
-const express = require("express");
+const express = require('express');
 const router = express.Router();
-const { obtenerOficios } = require("../controller/oficioController");
+const {
+    obtenerOficios,
+    obtenerOficioPorId,
+    crearOficio,
+    actualizarOficio,
+    eliminarOficio
+} = require('../controller/OficioController');
 
-router.get("/getOficios", obtenerOficios);
+// GET todos los oficios
+router.get('/', obtenerOficios);
+
+// GET un oficio por ID
+router.get('/:id', obtenerOficioPorId);
+
+// POST crear nuevo oficio
+router.post('/', crearOficio);
+
+// PUT actualizar oficio por ID
+router.put('/:id', actualizarOficio);
+
+// DELETE eliminar oficio por ID
+router.delete('/:id', eliminarOficio);
+
+// Ruta legacy mantenida por compatibilidad
+router.get('/getOficios', obtenerOficios);
 
 module.exports = router;

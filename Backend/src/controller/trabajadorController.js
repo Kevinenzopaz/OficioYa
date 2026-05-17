@@ -60,10 +60,21 @@ async function obtenerTrabajador(req, res) {
         res.status(404).json({ error: error.message });
     }
 }
+
+async function obtenerTrabajadores(req, res) {
+    try {
+        const result = await trabajadorService.obtenerTrabajadores();
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
 module.exports = {
     crearTrabajador,
     loginTrabajador,
     getCurrentTrabajador,
     actualizarTrabajador,
-    obtenerTrabajador
+    obtenerTrabajador,
+    obtenerTrabajadores
 };

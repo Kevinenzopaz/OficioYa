@@ -1,8 +1,13 @@
 const Trabajador = require('../modelos/Trabajador')
-const { OFICIOS } = require('../utils/ListaOficios')
+const Oficio = require('../modelos/Oficio')
 const jwt = require('jsonwebtoken');
 
 const SECRET_KEY = 'clave_secreta_para_jwt'; // despues cambiar por variable de entorno
+
+const buscarOficios = async () => {
+    const oficios = await Oficio.find();
+    return oficios;
+}
 
 const crearTrabajador = async (data) => {
 
@@ -17,8 +22,8 @@ const crearTrabajador = async (data) => {
         throw new Error("El formato del email no es válido");
     }
 
-    const oficioValido = OFICIOS.includes(oficio);
-    if (!oficioValido) {
+    const oficioDB = await Oficio.findOne({ titulo: oficio.toLowerCase() });
+    if (!oficioDB) {
         throw new Error("El oficio no es válido");
     }
 
@@ -28,7 +33,9 @@ const crearTrabajador = async (data) => {
         throw new Error("El email ya se encuentra registrado");
     }
 
-    const trabajador = new Trabajador(data);
+    const trabajadorData = { ...data, oficios: [oficio] };
+    delete trabajadorData.oficio;
+    const trabajador = new Trabajador(trabajadorData);
     const trabajadorGuardado = await trabajador.save();
 
     const trabajadorResponse = trabajadorGuardado.toObject();
@@ -58,7 +65,7 @@ const loginTrabajador = async (data) => {
     const token = jwt.sign(
         {
             userId: trabajador._id,  // Aca cambie de user a trabajador
-            role: trabajador.rol     
+            role: trabajador.rol
         },
         SECRET_KEY,
         { expiresIn: "1h" }
@@ -85,10 +92,10 @@ const obtenerTrabajadorPorId = async (id) => {
 };
 
 const actualizarTrabajador = async (id, data) => {
-    const { nombre, apellido, email, oficio } = data;
+    const { nombre, apellido, email, oficios } = data;
 
-    if (!nombre || !apellido || !email || !oficio) {
-        throw new Error("Todos los campos son obligatorios");
+    if (!nombre || !apellido || !email || !oficios || !Array.isArray(oficios) || oficios.length === 0) {
+        throw new Error("Todos los campos son obligatorios y debe seleccionar al menos un oficio");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -96,11 +103,11 @@ const actualizarTrabajador = async (id, data) => {
         throw new Error("El formato del email no es válido");
     }
 
-    const oficioValido = OFICIOS.includes(oficio);
-    if (!oficioValido) {
-        throw new Error("El oficio no es válido");
+    const oficiosDB = await Oficio.find({ titulo: { $in: oficios.map(o => o.toLowerCase()) } });
+    if (oficiosDB.length !== oficios.length) {
+        throw new Error("Uno o más oficios no son válidos");
     }
-    
+
     const existente = await Trabajador.findOne({ email, _id: { $ne: id } });
     if (existente) {
         throw new Error("El email ya se encuentra registrado por otro usuario");
@@ -116,10 +123,15 @@ const actualizarTrabajador = async (id, data) => {
     return response;
 };
 
+const obtenerTrabajadores = async () => {
+    const trabajadores = await Trabajador.find().select('-password');
+    return trabajadores;
+};
 
 module.exports = {
     crearTrabajador,
     loginTrabajador,
     obtenerTrabajadorPorId,
-    actualizarTrabajador
+    actualizarTrabajador,
+    obtenerTrabajadores
 }

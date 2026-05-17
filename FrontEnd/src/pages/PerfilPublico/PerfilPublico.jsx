@@ -1,27 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { obtenerTrabajadorPorId } from '../../Services/trabajadorService';
-import { obtenerServiciosPorTrabajador } from '../../Services/servicioService';
 import { toast } from 'react-toastify';
-import '../TrabajadorProfile/trabajadorProfile.css'; 
+import './PerfilPublico.css';
 
 export default function PerfilPublico() {
-  const { id } = useParams(); 
+  const { id } = useParams();
   const [trabajador, setTrabajador] = useState(null);
-  const [servicios, setServicios] = useState([]);
+  const [oficios, setOficios] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const cargarDatos = async () => {
       try {
         setLoading(true);
-        
+
         const datosTrabajador = await obtenerTrabajadorPorId(id);
         setTrabajador(datosTrabajador);
 
-        
-        const listaServicios = await obtenerServiciosPorTrabajador(id);
-        setServicios(listaServicios);
+        setOficios(datosTrabajador.oficios);
       } catch (error) {
         console.error(error);
         toast.error("Error al cargar el perfil");
@@ -33,48 +30,74 @@ export default function PerfilPublico() {
     cargarDatos();
   }, [id]);
 
-  if (loading) return <div className="profile-container"><p style={{textAlign: 'center', paddingTop: '50px'}}>Cargando perfil...</p></div>;
-  if (!trabajador) return <div className="profile-container"><p style={{textAlign: 'center', paddingTop: '50px'}}>Trabajador no encontrado</p></div>;
+  if (loading) return <div className="public-profile-container"><p style={{ textAlign: 'center', paddingTop: '50px' }}>Cargando perfil...</p></div>;
+  if (!trabajador) return <div className="public-profile-container"><p style={{ textAlign: 'center', paddingTop: '50px' }}>Trabajador no encontrado</p></div>;
 
   return (
-    <div className="profile-container">
-      <header className="profile-header">
-        <Link to="/home" style={{ color: 'white', textDecoration: 'none', position: 'absolute', left: '20px', top: '20px' }}>
-          ← Volver al inicio
-        </Link>
-        <div className="profile-info">
-          <div className="avatar-placeholder"></div>
-          <h2>{trabajador.nombre} {trabajador.apellido}</h2>
-          <p className="trabajador-badge-oficio">
-            {trabajador.oficio.charAt(0).toUpperCase() + trabajador.oficio.slice(1)}
-          </p>
-          <p style={{ marginTop: '10px', fontSize: '0.9rem', opacity: 0.9 }}>{trabajador.email}</p>
-        </div>
-      </header>
+    <div className="public-profile-container">
+      <div className="public-profile-content-wrapper">
 
-      <main className="profile-content">
-        <section className="my-services">
-          <h3 style={{ marginBottom: '20px' }}>Servicios que ofrece</h3>
-          
-          <div className="services-grid" style={{ display: 'grid', gap: '15px' }}>
-            {servicios.length > 0 ? (
-              servicios.map((servicio) => (
-                <div key={servicio._id} className="service-card" style={{ borderLeft: '5px solid #1e63d8' }}>
-                  <h4 style={{ color: '#1e293b', marginBottom: '8px' }}>
-                    {servicio.titulo.charAt(0).toUpperCase() + servicio.titulo.slice(1)}
-                  </h4>
-                  <p style={{ color: '#64748b', fontSize: '0.9rem' }}>{servicio.descripcion}</p>
-                  
-                  {/*ACA METER BOTON DE CONTRATO EN OTRO SPRINT??? */}
-                  
-                </div>
+        <div className="public-profile-header-card">
+          <div className="header-card-blue-bg">
+            <Link to={-1} onClick={(e) => { e.preventDefault(); window.history.back(); }} className="back-button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </Link>
+          </div>
+
+          <div className="header-card-white-content">
+            <div className="public-profile-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+
+            <div className="public-profile-info-text">
+              <h2 className="public-profile-name">{trabajador.nombre} {trabajador.apellido}</h2>
+              <span className="public-profile-badge">
+                {trabajador.email}
+              </span>
+            </div>
+
+            {/* <button className="public-profile-action-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              Contactar
+            </button> */}
+          </div>
+        </div>
+
+        <section className="public-profile-services-section">
+          <h3 className="services-title">Oficios que ofrece</h3>
+
+          <div className="public-services-grid">
+            {oficios.length > 0 ? (
+              oficios.map((oficio) => (
+                <Link key={oficio} to={`/trabajador/${id}/servicios/${oficio}`} className="public-service-card" style={{ textDecoration: 'none' }}>
+                  <div>
+                    <h4 className="public-service-title">
+                      {oficio.charAt(0).toUpperCase() + oficio.slice(1)}
+                    </h4>
+                  </div>
+                  <div className="service-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </div>
+                </Link>
               ))
             ) : (
-              <p style={{ color: '#94a3b8', textAlign: 'center' }}>Este profesional aún no tiene servicios publicados.</p>
+              <p style={{ color: '#64748b' }}>El trabajador no posee oficios actualmente</p>
             )}
           </div>
         </section>
-      </main>
+
+      </div>
     </div>
   );
 }

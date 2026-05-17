@@ -1,0 +1,124 @@
+/* busquedaHome.css */
+.busqueda-home-container {
+    background: radial-gradient(circle at center, #2b5c8f 0%, #17385a 100%);
+    padding: 5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.busqueda-title {
+    color: #ffffff;
+    font-size: 2.8rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-family: 'Georgia', serif;
+    text-align: center;
+}
+
+.busqueda-input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+}
+
+.busqueda-input {
+    width: 100%;
+    padding: 1.2rem 3rem 1.2rem 1.5rem; /* Espacio extra a la derecha para la lupa */
+    font-size: 1rem;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+    color: #333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+.busqueda-input::placeholder {
+    color: #888;
+}
+
+.busqueda-icon {
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.busqueda-icon:hover {
+    color: #3b82f6;
+}
+
+.busqueda-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 100%;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    list-style: none;
+    padding: 0.5rem 0;
+    margin: 0;
+    z-index: 10;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.busqueda-dropdown li {
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: background-color 0.2s;
+}
+
+.busqueda-dropdown li:hover {
+    background-color: #f1f5f9;
+}
+
+.dropdown-icon {
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+}
+
+.busqueda-popular {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.popular-label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.popular-link {
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    transition: border-color 0.2s, opacity 0.2s;
+}
+
+.popular-link:hover {
+    border-bottom-color: #ffffff;
+    opacity: 0.8;
+}
