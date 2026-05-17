@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import './trabajadorProfile.css';
+import './trabajadorDesktok.css';
 import '../PerfilPublico/PerfilPublico.css';
 import obtenerOficios from '../../Services/oficioService.js';
 import { crearServicio } from '../../Services/servicioService.js';
@@ -174,6 +174,11 @@ export default function TrabajadorDesktop() {
     }
   };
 
+  const getOficioImg = (titulo) => {
+    const found = oficios.find(o => o.titulo.toLowerCase() === titulo.toLowerCase());
+    return found?.imagenUrl || '';
+  };
+
   return (
     <div className="public-profile-container">
       <div className="public-profile-content-wrapper">
@@ -223,23 +228,29 @@ export default function TrabajadorDesktop() {
 
           <div className="public-services-grid">
             {trabajadorInfo.oficios && trabajadorInfo.oficios.length > 0 ? (
-              trabajadorInfo.oficios.map((ofi, i) => (
-                <Link
-                  key={i}
-                  to={`/trabajador/${trabajadorId}/servicios/${ofi}`}
-                  className="public-service-card"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <div>
-                    <h4 className="public-service-title">
-                      {ofi.charAt(0).toUpperCase() + ofi.slice(1)}
-                    </h4>
-                  </div>
-                  <div className="service-arrow">
-                    <small style={{ color: '#93c5fd', fontWeight: 'bold' }}>Ver servicios activos</small>
-                  </div>
-                </Link>
-              ))
+              trabajadorInfo.oficios.map((ofi, i) => {
+                const img = getOficioImg(ofi);
+                return (
+                  <Link
+                    key={i}
+                    to={`/trabajador/${trabajadorId}/servicios/${ofi}`}
+                    className="public-service-card"
+                    style={img ? {
+                      backgroundImage: `linear-gradient(135deg, rgba(10, 37, 80, 0.85) 0%, rgba(20, 80, 160, 0.6) 100%), url("${img}")`,
+                      textDecoration: 'none'
+                    } : { textDecoration: 'none' }}
+                  >
+                    <div className="public-service-card-content">
+                      <h4 className="public-service-title">
+                        {ofi.charAt(0).toUpperCase() + ofi.slice(1)}
+                      </h4>
+                      <div className="service-arrow">
+                        <small style={{ fontWeight: 'bold' }}>Ver servicios activos <span>→</span></small>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })
             ) : (
               <p style={{ color: '#64748b' }}>Aún no tienes oficios activos.</p>
             )}

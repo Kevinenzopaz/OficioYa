@@ -67,7 +67,7 @@ export default function TrabajadorLogin() {
             </form>
 
             <div className='worker-redirect'>
-                <p>¿No tienes cuenta? <Link to='/'>Registrate</Link></p>
+                <p>¿No tienes cuenta? <Link to='/' state={{ type: 'trabajador' }}>Registrate</Link></p>
             </div>
         </div>
     );

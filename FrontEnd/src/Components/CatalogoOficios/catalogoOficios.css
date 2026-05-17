@@ -41,59 +41,59 @@
 .oficioCard {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 220px;
+    justify-content: flex-end;
+    height: 240px;
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: 16px;
     background-color: #214d7a;
-    /* Azul oscuro de la imagen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     text-decoration: none;
     color: #ffffff;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
 }
 
 .oficioCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-    background-color: #1e456e;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
-/* ----- Icon/Image ----- */
-.oficioCard-icon {
-    width: 32px;
-    height: 32px;
-    color: white;
+.oficioCard-content {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 2;
 }
 
-.oficioCard-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-}
-
-.fallback-icon {
-    width: 100%;
-    height: 100%;
-}
-
-.fallback-icon svg {
-    width: 100%;
-    height: 100%;
-}
-
-/* ----- Texto ----- */
 .oficioTitle {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
     margin: 0;
     color: white;
     font-family: 'Inter', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.oficioCard-arrow {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #93c5fd;
+    opacity: 0.9;
+    transition: transform 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.oficioCard:hover .oficioCard-arrow {
+    transform: translateX(4px);
+    color: #bfdbfe;
 }
 
 /* ----- View All Button ----- */

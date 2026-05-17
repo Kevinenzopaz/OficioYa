@@ -66,32 +66,16 @@ export default function CatalogoOficios({ searchTerm = "" }) {
                             key={oficio._id}
                             to={`/buscar?oficio=${oficio.titulo}`}
                             className="oficioCard"
+                            style={oficio.imagenUrl ? {
+                                backgroundImage: `linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 60%, rgba(15, 23, 42, 0.1) 100%), url("${oficio.imagenUrl}")`
+                            } : {}}
                         >
-                            <div className="oficioCard-icon">
-                                {oficio.imagenUrl ? (
-                                    <>
-                                        <img
-                                            src={oficio.imagenUrl}
-                                            alt={oficio.titulo}
-                                            className="oficioCard-image"
-                                            onError={(e) => {
-                                                e.target.style.display = 'none';
-                                                e.target.nextSibling.style.display = 'block';
-                                            }}
-                                        />
-                                        <div className="fallback-icon" style={{ display: 'none' }}>
-                                            <DefaultIcon />
-                                        </div>
-                                    </>
-                                ) : (
-                                    <div className="fallback-icon">
-                                        <DefaultIcon />
-                                    </div>
-                                )}
+                            <div className="oficioCard-content">
+                                <h3 className="oficioTitle">
+                                    {oficio.titulo.charAt(0).toUpperCase() + oficio.titulo.slice(1)}
+                                </h3>
+                                <span className="oficioCard-arrow">Explorar <span>→</span></span>
                             </div>
-                            <h3 className="oficioTitle">
-                                {oficio.titulo.charAt(0).toUpperCase() + oficio.titulo.slice(1)}
-                            </h3>
                         </Link>
                     ))
                 ) : (

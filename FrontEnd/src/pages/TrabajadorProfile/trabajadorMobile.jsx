@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './trabajadorMobile.css';
+import '../PerfilPublico/PerfilPublico.css';
 
 import obtenerOficios from '../../Services/oficioService.js';
 import { crearServicio } from '../../Services/servicioService.js';
@@ -124,7 +125,7 @@ export default function TrabajadorMobile() {
       return;
     }
 
-   
+
 
     try {
 
@@ -259,13 +260,18 @@ export default function TrabajadorMobile() {
 
   }, []);
 
+  const getOficioImg = (titulo) => {
+    const found = oficios.find(o => o.titulo.toLowerCase() === titulo.toLowerCase());
+    return found?.imagenUrl || '';
+  };
+
   return (
 
     <div className="mobile-profile-container">
 
       {/* APP BAR */}
 
-      <header className="app-bar">
+      {/* <header className="app-bar">
 
         <Link to="/home">
           <FaArrowLeft className="material-icons" />
@@ -278,35 +284,29 @@ export default function TrabajadorMobile() {
           onClick={toggleEditModal}
         />
 
-      </header>
+      </header> */}
 
       {/* HERO */}
 
       <section className="profile-hero">
 
+
         <div className="avatar-wrapper">
-
           <div className="avatar-placeholder">
-            <span className="material-icons">
-              person
-            </span>
+            <svg width="48" height="98" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
           </div>
-
-          <div className="status-badge">
-            <span className="material-icons">
-              verified
-            </span>
-          </div>
-
         </div>
 
-        <h2 className="profile-name">
-          {trabajadorInfo.nombre} {trabajadorInfo.apellido}
-        </h2>
+        <div className="public-profile-info-text">
+          <h2 className="public-profile-name">{trabajadorInfo.nombre} {trabajadorInfo.apellido}</h2>
+          <span className="public-profile-badge">
+            {trabajadorInfo.email}
+          </span>
+        </div>
 
-        <p className="profile-email">
-          {trabajadorInfo.email}
-        </p>
 
         <button
           className="btn-edit-profile"
@@ -317,39 +317,9 @@ export default function TrabajadorMobile() {
 
       </section>
 
-      {/* TABS */}
-
-      <nav className="tab-nav">
-
-        <button
-          className={`tab-item ${
-            activeTab === 'servicios'
-            ? 'active'
-            : ''
-          }`}
-          onClick={() => setActiveTab('servicios')}
-        >
-          Servicios
-        </button>
-
-        <button
-          className={`tab-item ${
-            activeTab === 'sobremi'
-            ? 'active'
-            : ''
-          }`}
-          onClick={() => setActiveTab('sobremi')}
-        >
-          Sobre Mi
-        </button>
-
-      </nav>
-
       {/* CONTENIDO */}
 
       <section className="content-area">
-
-        {activeTab === 'servicios' && (
 
           <div className="services-list">
 
@@ -360,41 +330,36 @@ export default function TrabajadorMobile() {
               Publicar Nuevo Servicio
             </button>
 
-            {trabajadorInfo.oficios &&
-            trabajadorInfo.oficios.length > 0 ? (
-
-              trabajadorInfo.oficios.map((s, i) => (
-
-                <div
-                  key={i}
-                  className="service-card-gradient"
-                >
-
-                  <div className="service-content">
-
-                    <span className="material-icons">
-                      bolt
-                    </span>
-
-                    <span className="service-title">
-                      {s}
-                    </span>
-
-                  </div>
-
-                </div>
-
-              ))
-
-            ) : (
-
-              <p>No tienes oficios activos</p>
-
-            )}
-
+            <div className="public-services-grid">
+              {trabajadorInfo.oficios && trabajadorInfo.oficios.length > 0 ? (
+                trabajadorInfo.oficios.map((ofi, i) => {
+                  const img = getOficioImg(ofi);
+                  return (
+                    <Link
+                      key={i}
+                      to={`/trabajador/${trabajadorId}/servicios/${ofi}`}
+                      className="public-service-card"
+                      style={img ? {
+                        backgroundImage: `linear-gradient(135deg, rgba(10, 37, 80, 0.85) 0%, rgba(20, 80, 160, 0.6) 100%), url("${img}")`,
+                        textDecoration: 'none'
+                      } : { textDecoration: 'none' }}
+                    >
+                      <div className="public-service-card-content">
+                        <h4 className="public-service-title">
+                          {ofi.charAt(0).toUpperCase() + ofi.slice(1)}
+                        </h4>
+                        <div className="service-arrow">
+                          <small style={{ fontWeight: 'bold' }}>Ver servicios activos <span>→</span></small>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })
+              ) : (
+                <p style={{ color: '#64748b' }}>Aún no tienes oficios activos.</p>
+              )}
+            </div>
           </div>
-
-        )}
 
       </section>
 
@@ -439,8 +404,8 @@ export default function TrabajadorMobile() {
                     key={oficio._id}
                     className={
                       editFormData.oficios.includes(oficio.titulo)
-                      ? 'selected'
-                      : ''
+                        ? 'selected'
+                        : ''
                     }
                   >
 
@@ -490,81 +455,126 @@ export default function TrabajadorMobile() {
       {/* MODAL SERVICIO */}
 
       {showModal && (
-
         <div className="modal-overlay">
-
           <div className="modal-content">
+            <h2>Nuevo Servicio</h2>
 
-            <h3>Nuevo Servicio</h3>
+            <form className="service-form" onSubmit={handleSubmit}>
 
-            <form onSubmit={handleSubmit}>
-
+              <label>Título del Servicio</label>
               <input
+                type="text"
                 name="titulo"
-                placeholder="Título del servicio"
                 value={formData.titulo}
                 onChange={handleChange}
+                placeholder="Ej: Reparación de caños de agua"
               />
 
+              <label>Selecciona el Oficio asociado</label>
               <select
                 name="oficio"
                 value={formData.oficio}
                 onChange={handleChange}
               >
-
-                <option value="">
-                  Seleccionar oficio
-                </option>
-
+                <option value="">Seleccionar oficio</option>
                 {oficiosTrabajador.map((oficioTrabajador) => (
-
-                  <option
-                    key={oficioTrabajador}
-                    value={oficioTrabajador}
-                  >
-                    {oficioTrabajador}
+                  <option key={oficioTrabajador} value={oficioTrabajador}>
+                    {oficioTrabajador.charAt(0).toUpperCase() + oficioTrabajador.slice(1)}
                   </option>
-
                 ))}
-
               </select>
 
+              <label>Descripción del servicio</label>
               <textarea
                 name="descripcion"
-                placeholder="Descripción"
                 value={formData.descripcion}
                 onChange={handleChange}
-              />
+                placeholder="Ej: Instalaciones eléctricas completas y reparaciones..."
+                rows="4"
+              ></textarea>
 
               <div className="modal-actions">
-
-                <button
-                  type="button"
-                  onClick={toggleModal}
-                >
+                <button type="button" className="btn-cancel" onClick={toggleModal}>
                   Cancelar
                 </button>
-
-                <button
-                  type="submit"
-                  className="btn-save"
-                >
-                  Publicar
+                <button type="submit" className="btn-submit">
+                  Publicar servicio
                 </button>
-
               </div>
 
             </form>
-
           </div>
-
         </div>
+      )}
 
+      {showEditModal && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h2>Editar Perfil</h2>
+
+            <form className="service-form" onSubmit={handleEditSubmit} noValidate>
+
+              <label>Nombre</label>
+              <input
+                type="text"
+                name="nombre"
+                value={editFormData.nombre}
+                onChange={handleEditChange}
+                placeholder="Ingresa tu nombre"
+              />
+
+              <label>Apellido</label>
+              <input
+                type="text"
+                name="apellido"
+                value={editFormData.apellido}
+                onChange={handleEditChange}
+                placeholder="Ingresa tu apellido"
+              />
+
+              <label>Email</label>
+              <input
+                type="email"
+                name="email"
+                value={editFormData.email}
+                onChange={handleEditChange}
+                placeholder="Ingresa tu email"
+              />
+
+              <label>Seleccioná tus oficios</label>
+              <div className="oficios-scroll-area-mobile">
+                <div className="oficios-checkbox-grid">
+                  {oficios.map((oficio) => (
+                    <label key={oficio._id} className={`oficio-checkbox-item ${editFormData.oficios.includes(oficio.titulo) ? 'selected' : ''}`}>
+                      <input
+                        type="checkbox"
+                        value={oficio.titulo}
+                        checked={editFormData.oficios.includes(oficio.titulo)}
+                        onChange={() => handleOficioToggle(oficio.titulo)}
+                      />
+                      {oficio.titulo.charAt(0).toUpperCase() + oficio.titulo.slice(1)}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="modal-actions">
+                <button type="button" className="btn-cancel" onClick={handleCancelEdit}>
+                  Cancelar
+                </button>
+                <button type="submit" className="btn-submit">
+                  Guardar
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
       )}
 
       {/* FOOTER */}
 
-      <footer className="bottom-nav">
+      {/* <footer className="bottom-nav">
 
         <div className="nav-icon">
           <FiHome />
@@ -578,7 +588,7 @@ export default function TrabajadorMobile() {
           <FaUser />
         </div>
 
-      </footer>
+      </footer> */}
 
     </div>
   );

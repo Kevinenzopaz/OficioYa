@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import UsuarioLogin from '../../Components/UsuarioLogin/usuarioLogin';
 import TrabajadorLogin from '../../Components/TrabajadorLogin/trabajadorLogin';
 import './login.css';
 
 
 export default function Login() {
-  const [loginType, setLoginType] = useState('usuario');
+  const location = useLocation();
+  const [loginType, setLoginType] = useState(location.state?.type || 'usuario');
   
   return (
     <div className="login-page-container">

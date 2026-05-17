@@ -15,21 +15,21 @@ const Servicio = require('../modelos/Servicio');
 const Oficio = require('../modelos/Oficio');
 
 const OFICIOS_SEED = [
-    { titulo: 'electricista', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2175/2175322.png' },
-    { titulo: 'plomero', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2920/2920245.png' },
-    { titulo: 'carpintero', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/4228/4228802.png' },
-    { titulo: 'pintor', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/3281/3281289.png' },
-    { titulo: 'albañil', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2933/2933245.png' },
-    { titulo: 'gasista', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2933/2933116.png' },
-    { titulo: 'techista', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2933/2933243.png' },
-    { titulo: 'tecnico de pc', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2933/2933119.png' },
-    { titulo: 'jardinero', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/1582/1582138.png' },
-    { titulo: 'herrero', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/3135/3135692.png' },
-    { titulo: 'cerrajero', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2544/2544067.png' },
-    { titulo: 'limpieza', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2933/2933190.png' },
-    { titulo: 'flete', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/2766/2766155.png' },
-    { titulo: 'mecanico', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/1995/1995470.png' },
-    { titulo: 'tapicero', imagenUrl: 'https://cdn-icons-png.flaticon.com/512/3596/3596160.png' }
+    { titulo: 'electricista', imagenUrl: 'https://cursodeinstalador.com/wp-content/uploads/2023/11/electricista-de-confianza-1.jpg' },
+    { titulo: 'plomero', imagenUrl: 'https://st2.depositphotos.com/1031551/6979/i/450/depositphotos_69797965-stock-photo-plumber-at-work.jpg' },
+    { titulo: 'carpintero', imagenUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc7TYVA-JOYcQ0wZZTjFabes-gHgaiCwR18A&s' },
+    { titulo: 'pintor', imagenUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-mpqvJX-c_bT-akQrl0zSxMdc603hx4B5jw&s' },
+    { titulo: 'albañil', imagenUrl: 'https://agusgarama.com/wp-content/uploads/2022/05/las-herramientas-de-trabajo-habituales-de-un-albanil-en-san-sebastian-scaled.jpeg' },
+    { titulo: 'gasista', imagenUrl: 'https://www.clarin.com/2024/05/16/24Jgdy6t6_2000x1500__1.jpg' },
+    { titulo: 'techista', imagenUrl: 'https://techistayzingueria.com.ar/wp-content/uploads/2025/04/techista-gualeguaychu-entre-rios.webp' },
+    { titulo: 'tecnico de pc', imagenUrl: 'https://img.magnific.com/foto-gratis/joven-tecnico-masculino-instalando-nuevos-componentes-cpu-rota-cliente-hombre-latino-que-dirige-taller-reparaciones_662251-21.jpg?semt=ais_hybrid&w=740&q=80' },
+    { titulo: 'jardinero', imagenUrl: 'https://cursos.com/wp-content/uploads/2020/12/funciones-de-un-jardinero.jpg' },
+    { titulo: 'herrero', imagenUrl: 'https://facoherrerianeuquen.com/wp-content/uploads/2022/03/soldadura-acero-curso-de-herrero.jpg' },
+    { titulo: 'cerrajero', imagenUrl: 'https://ovacen.com/wp-content/uploads/2025/08/cerrajeros-profesionales.jpg' },
+    { titulo: 'limpieza', imagenUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD5TklTsxbnNn-l_k6UlXcEkL8KOb0dAKTFg&s' },
+    { titulo: 'flete', imagenUrl: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=800&auto=format&fit=crop' },
+    { titulo: 'mecanico', imagenUrl: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=800&auto=format&fit=crop' },
+    { titulo: 'tapicero', imagenUrl: 'https://www.oimsa.com/wp-content/uploads/2022/10/tapicero-muebles-oimsa.jpg' }
 ];
 
 const USUARIOS_SEED = [
@@ -84,20 +84,20 @@ const seedAll = async () => {
             { titulo: 'Reparación de cortocircuitos y tableros', oficio: 'electricista', descripcion: 'Instalaciones eléctricas completas, cableado, tableros y arreglos de cortocircuitos. Trabajo garantizado.', trabajadorId: workersInserted[0]._id.toString() },
             { titulo: 'Instalación de luminarias LED', oficio: 'electricista', descripcion: 'Cambio de iluminación tradicional a LED en hogares y comercios. Presupuestos sin cargo.', trabajadorId: workersInserted[0]._id.toString() },
             { titulo: 'Mantenimiento de computadoras', oficio: 'tecnico de pc', descripcion: 'Limpieza física y lógica, instalación de Windows, limpieza de virus. Voy a domicilio.', trabajadorId: workersInserted[0]._id.toString() },
-            
+
             // Ana (Plomero, Gasista)
             { titulo: 'Destapación y arreglo de cañerías', oficio: 'plomero', descripcion: 'Destapación de cañerías, arreglo de pérdidas, instalación de griferías y reparación de termotanques.', trabajadorId: workersInserted[1]._id.toString() },
             { titulo: 'Instalación de termotanques', oficio: 'gasista', descripcion: 'Instalación de termotanques a gas y eléctricos. Firma de matrícula habilitante.', trabajadorId: workersInserted[1]._id.toString() },
-            
+
             // Luis (Gasista, Plomero, Albañil)
             { titulo: 'Instalación de estufas', oficio: 'gasista', descripcion: 'Instalación de estufas, cocinas. Detección y reparación de fugas. Gasista matriculado.', trabajadorId: workersInserted[2]._id.toString() },
             { titulo: 'Arreglo de filtraciones', oficio: 'plomero', descripcion: 'Solución definitiva a filtraciones en baños y cocinas.', trabajadorId: workersInserted[2]._id.toString() },
             { titulo: 'Revoques y contrapisos', oficio: 'albañil', descripcion: 'Trabajos de albañilería en general, paredes, revoques gruesos y finos, carpetas.', trabajadorId: workersInserted[2]._id.toString() },
-            
+
             // Sofia (Carpintero, Pintor)
             { titulo: 'Armado de muebles a medida', oficio: 'carpintero', descripcion: 'Muebles a medida, arreglo de puertas, ventanas, y restauración de muebles antiguos de madera.', trabajadorId: workersInserted[3]._id.toString() },
             { titulo: 'Pintura de interiores', oficio: 'pintor', descripcion: 'Pintura látex en paredes interiores, enduido, lijado y terminaciones de primera calidad.', trabajadorId: workersInserted[3]._id.toString() },
-            
+
             // Mario (Herrero, Techista)
             { titulo: 'Rejas para ventanas', oficio: 'herrero', descripcion: 'Diseño e instalación de rejas de seguridad para ventanas y puertas. Soldaduras especiales.', trabajadorId: workersInserted[4]._id.toString() },
             { titulo: 'Reparación de techos de chapa', oficio: 'techista', descripcion: 'Cambio de chapas, sellado de zinguería y solución a goteras persistentes.', trabajadorId: workersInserted[4]._id.toString() },

@@ -3,7 +3,8 @@
 .public-profile-container {
     width: 100%;
     min-height: 100vh;
-    background-color: #eef2f6; /* Fondo gris claro menos blanco para contraste */
+    background-color: #eef2f6;
+    /* Fondo gris claro menos blanco para contraste */
     font-family: 'Inter', system-ui, sans-serif;
     display: flex;
     flex-direction: column;
@@ -64,7 +65,8 @@
 
 /* Parte Inferior Blanca */
 .header-card-white-content {
-    padding: 1.5rem 2rem 1.5rem 160px; /* Espacio para el avatar a la izquierda */
+    padding: 1.5rem 2rem 1.5rem 160px;
+    /* Espacio para el avatar a la izquierda */
     position: relative;
     display: flex;
     flex-direction: row;
@@ -80,7 +82,8 @@
     background-color: #e2e8f0;
     border: 4px solid #ffffff;
     position: absolute;
-    top: -60px; /* Exactamente a la mitad entre el azul y el blanco */
+    top: -60px;
+    /* Exactamente a la mitad entre el azul y el blanco */
     left: 2rem;
     display: flex;
     align-items: center;
@@ -162,31 +165,43 @@
 }
 
 .public-service-card {
-    background: #214d7a; /* Azul de tarjetas del home */
+    background-color: #214d7a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: white;
-    border-radius: 8px; /* Menos redondeado, como en la imagen */
+    border-radius: 16px;
     padding: 1.5rem;
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 120px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    justify-content: flex-end;
+    min-height: 180px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .public-service-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
-    background-color: #1e4670;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 114, 255, 0.25);
+}
+
+.public-service-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 2;
 }
 
 .public-service-title {
     color: #ffffff;
-    font-size: 1.15rem;
+    font-size: 1.4rem;
     margin: 0;
-    font-weight: 600;
-    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .public-service-desc {
@@ -196,11 +211,20 @@
     margin: 0.5rem 0 0 0;
 }
 
-.service-arrow {
-    position: absolute;
-    bottom: 1.2rem;
-    right: 1.2rem;
-    color: white;
+.public-service-card .service-arrow {
+    position: static;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #93c5fd;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.public-service-card:hover .service-arrow {
+    transform: translateX(4px);
+    color: #ffffff;
 }
 
 /* --- Responsive Mobile --- */
@@ -220,5 +244,13 @@
 
     .public-profile-info-text {
         align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .public-service-card {
+        padding: 1rem;
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
     }
 }

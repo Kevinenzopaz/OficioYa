@@ -10,10 +10,12 @@ import TrabajadorProfile from './pages/TrabajadorProfile/trabajadorProfile';
 import ServiciosTrabajador from './pages/ServiciosTrabajador/ServiciosTrabajador';
 import PerfilPublico from './pages/PerfilPublico/PerfilPublico';
 import BuscarOficio from './pages/BuscarOficio/buscarOficio';
+import TrabajadorNavbar from './Components/TrabajadorNavbar/TrabajadorNavbar';
 function App() {
 
   return (
     <>
+      <TrabajadorNavbar />
       <Routes>
         <Route path="/" element={<RegisterPage />}></Route>
         <Route path="/login" element={<Login />}></Route>

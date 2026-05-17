@@ -40,7 +40,7 @@ export default function TrabajadorRegisterForm() {
             const response = await crearTrabajador(data);
             toast.success(response.message || 'Trabajador registrado exitosamente');
             resetForm();
-            navigate('/login');
+            navigate('/login', { state: { type: 'trabajador' } });
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrio un error al registrar el trabajador')
         }
@@ -101,7 +101,7 @@ export default function TrabajadorRegisterForm() {
             </form>
 
             <div className='worker-redirect'>
-                <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
+                <p>¿Ya tienes cuenta? <Link to='/login' state={{ type: 'trabajador' }}>Inicia Sesión</Link></p>
             </div>
         </div>
     );

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { obtenerTrabajadorPorId } from '../../Services/trabajadorService';
+import getOficios from '../../Services/oficioService';
 import { toast } from 'react-toastify';
 import './PerfilPublico.css';
 
@@ -8,6 +9,7 @@ export default function PerfilPublico() {
   const { id } = useParams();
   const [trabajador, setTrabajador] = useState(null);
   const [oficios, setOficios] = useState([]);
+  const [allOficios, setAllOficios] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,6 +21,9 @@ export default function PerfilPublico() {
         setTrabajador(datosTrabajador);
 
         setOficios(datosTrabajador.oficios);
+
+        const listaOficios = await getOficios();
+        setAllOficios(listaOficios);
       } catch (error) {
         console.error(error);
         toast.error("Error al cargar el perfil");
@@ -29,6 +34,11 @@ export default function PerfilPublico() {
 
     cargarDatos();
   }, [id]);
+
+  const getOficioImg = (titulo) => {
+    const found = allOficios.find(o => o.titulo.toLowerCase() === titulo.toLowerCase());
+    return found?.imagenUrl || '';
+  };
 
   if (loading) return <div className="public-profile-container"><p style={{ textAlign: 'center', paddingTop: '50px' }}>Cargando perfil...</p></div>;
   if (!trabajador) return <div className="public-profile-container"><p style={{ textAlign: 'center', paddingTop: '50px' }}>Trabajador no encontrado</p></div>;
@@ -77,20 +87,29 @@ export default function PerfilPublico() {
 
           <div className="public-services-grid">
             {oficios.length > 0 ? (
-              oficios.map((oficio) => (
-                <Link key={oficio} to={`/trabajador/${id}/servicios/${oficio}`} className="public-service-card" style={{ textDecoration: 'none' }}>
-                  <div>
-                    <h4 className="public-service-title">
-                      {oficio.charAt(0).toUpperCase() + oficio.slice(1)}
-                    </h4>
-                  </div>
-                  <div className="service-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </div>
-                </Link>
-              ))
+              oficios.map((oficio) => {
+                const img = getOficioImg(oficio);
+                return (
+                  <Link
+                    key={oficio}
+                    to={`/trabajador/${id}/servicios/${oficio}`}
+                    className="public-service-card"
+                    style={img ? {
+                      backgroundImage: `linear-gradient(135deg, rgba(10, 37, 80, 0.85) 0%, rgba(20, 80, 160, 0.6) 100%), url("${img}")`,
+                      textDecoration: 'none'
+                    } : { textDecoration: 'none' }}
+                  >
+                    <div className="public-service-card-content">
+                      <h4 className="public-service-title">
+                        {oficio.charAt(0).toUpperCase() + oficio.slice(1)}
+                      </h4>
+                      <div className="service-arrow">
+                        <small style={{ fontWeight: 'bold' }}>Ver servicios activos <span>→</span></small>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })
             ) : (
               <p style={{ color: '#64748b' }}>El trabajador no posee oficios actualmente</p>
             )}
