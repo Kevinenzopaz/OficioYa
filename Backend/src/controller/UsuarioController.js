@@ -21,7 +21,8 @@ async function loginUsuario(req, res) {
         const result = await usuarioService.loginUsuario(data);
         res.status(200).json({
             message: "Login exitoso",
-            usuario: result
+            usuario: result.usuario,
+            token: result.token
         });
     } catch (error) {
         res.status(400).json({ error: error.message });

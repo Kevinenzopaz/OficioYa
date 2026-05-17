@@ -1,4 +1,7 @@
 const Usuario = require('../modelos/Usuario')
+const jwt = require('jsonwebtoken');
+
+const SECRET_KEY = 'clave_secreta_para_jwt';
 
 const crearUsuario = async (data) => {
     const { nombre, apellido, email, password } = data;
@@ -45,13 +48,23 @@ const loginUsuario = async (data) => {
         throw new Error("Email o contraseña incorrectos");
     }
 
+    const token = jwt.sign(
+        {
+            userId: usuario._id,
+            role: usuario.rol
+        },
+        SECRET_KEY,
+        { expiresIn: "1h" }
+    );
+
     return {
-        user: {
+        usuario: {
             id: usuario._id,
             email: usuario.email,
             rol: usuario.rol
-        }
-    }
+        },
+        token: token
+    };
 }
 
 module.exports = {
