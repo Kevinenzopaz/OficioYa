@@ -24,7 +24,7 @@ export default function UsuarioRegisterForm() {
             const response = await registrarUsuario(data);
             toast.success(response.message || "Registro exitoso");
             resetForm();
-            navigate('/login');
+            navigate('/login', { state: { type: 'usuario' } });
         } catch (error) {
             setErrorMessage(error.message || "Ocurrió un error al registrar el usuario");
         }
@@ -73,7 +73,7 @@ export default function UsuarioRegisterForm() {
             </form>
 
             <div className='user-redirect'>
-                <p>¿Ya tienes cuenta? <Link to='/login'>Inicia Sesión</Link></p>
+                <p>¿Ya tienes cuenta? <Link to='/login' state={{ type: 'usuario' }}>Inicia Sesión</Link></p>
             </div>
         </div>
     )

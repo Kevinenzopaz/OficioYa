@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import UsuarioRegisterForm from '../../Components/UsuarioRegisterForm/usuarioRegisterForm';
 import TrabajadorRegisterForm from '../../Components/TrabajadorRegisterForm/trabajadorRegisterForm';
 import './registerPage.css';
 
 export default function RegisterPage() {
-    const [formType, setFormType] = useState('usuario');
+    const location = useLocation();
+    const [formType, setFormType] = useState(location.state?.type || 'usuario');
 
     return (
         <div className="register-page-container">

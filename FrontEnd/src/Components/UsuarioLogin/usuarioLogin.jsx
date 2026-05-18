@@ -75,7 +75,7 @@ export default function UsuarioLogin() {
             </form>
 
             <div className='user-redirect'>
-                <p>¿No tienes cuenta? <Link to='/'>Registrate</Link></p>
+                <p>¿No tienes cuenta? <Link to='/' state={{ type: 'usuario' }}>Registrate</Link></p>
             </div>
         </div>
     );

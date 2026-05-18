@@ -1,32 +1,38 @@
 const Servicio = require("../modelos/Servicio.js");
-const { OFICIOS } = require("../utils/ListaOficios");
+
 const Trabajador = require('../modelos/Trabajador');
 
 const crearServicio = async (data) => {
-    const { titulo, descripcion, trabajadorId } = data;
+    const { titulo, oficio, descripcion, trabajadorId } = data;
 
-    if (!titulo) {
-        throw new Error("El campo 'titulo' es obligatorio");
+    if (!titulo || !oficio) {
+        throw new Error("Los campos 'titulo' y 'oficio' son obligatorios");
     }
 
-    if (!(OFICIOS.includes(titulo))) {
-        throw new Error(`oficio no valido`);
+    if (trabajadorId === undefined || trabajadorId === null || trabajadorId === "") {
+        throw new Error("El trabajadorId es obligatorio");
+    }
+
+    if (typeof trabajadorId !== "string" && typeof trabajadorId !== "number") {
+        throw new Error("El trabajadorId debe ser un identificador válido");
+    }
+
+    const trabajador = await Trabajador.findById(trabajadorId);
+    if (!trabajador) {
+        throw new Error("El trabajador no existe");
+    }
+
+    if (!trabajador.oficios || !trabajador.oficios.includes(oficio.toLowerCase())) {
+        throw new Error("El trabajador no tiene registrado este oficio para publicar un servicio");
     }
 
     if (!descripcion || descripcion.trim().length < 10) {
         throw new Error("La descripcion debe tener al menos 10 caracteres");
     }
 
-    if (trabajadorId === undefined || trabajadorId === null || trabajadorId === "") {
-        throw new Error("El trabajadorId es obligatorio");
-    }
-    
-    if (typeof trabajadorId !== "string" && typeof trabajadorId !== "number") {
-        throw new Error("El trabajadorId debe ser un identificador válido");
-    }
-
     const servicio = new Servicio({
         titulo,
+        oficio,
         descripcion,
         trabajadorId: String(trabajadorId)
     });
@@ -41,7 +47,7 @@ const obtenerServicios = async () => {
 
         const serviciosConTrabajador = await Promise.all(servicios.map(async (servicio) => {
             const trabajador = await Trabajador.findById(servicio.trabajadorId);
-            
+
             return {
                 ...servicio.toObject(),
                 trabajador: trabajador ? {

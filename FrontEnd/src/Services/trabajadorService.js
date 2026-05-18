@@ -10,6 +10,9 @@ export const crearTrabajador = async (trabajador) => {
 };
 
 export const loginTrabajador = async (trabajador) => {
+
+
+ 
   const data = await apiFetch(`${API_URL}/login`, {
     method: "POST",
     body: JSON.stringify(trabajador),
@@ -18,6 +21,7 @@ export const loginTrabajador = async (trabajador) => {
   if (data.token) {
     localStorage.setItem("token", data.token);
   }
+  
 
   return data;
 };

@@ -33,5 +33,9 @@ export const loginUsuario = async (usuario) => {
         throw new Error(data.error || 'Error al iniciar sesión');
     }
 
+    if (data.token) {
+        localStorage.setItem("token", data.token);
+    }
+
     return data;
 }

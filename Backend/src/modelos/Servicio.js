@@ -1,11 +1,15 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
-const { OFICIOS } = require('../utils/ListaOficios');
 
 const servicioSchema = new Schema({
     titulo: {
         type: String,
-        enum: OFICIOS
+        required: true
+    },
+    oficio: {
+        type: String,
+        ref: 'Oficio',
+        required: true
     },
     descripcion: String,
     trabajadorId: String
@@ -13,4 +17,4 @@ const servicioSchema = new Schema({
 
 const Servicio = mongoose.model('Servicio', servicioSchema);
 
-module.exports = Servicio
+module.exports = Servicio 

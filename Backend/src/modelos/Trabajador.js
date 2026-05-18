@@ -8,10 +8,9 @@ const trabajadorSchema = new Schema({
     apellido: String,
     email: String,
     password: String,
-    oficio: {
-        type: String,
-        enum: OFICIOS
-    },
+    oficios: [{
+        type: String
+    }],
     rol: {
         type: String,
         enum: ROL,

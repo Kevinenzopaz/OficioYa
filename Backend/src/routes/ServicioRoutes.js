@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const ServiceController = require('../controller/ServicioController');
+const { authenticateToken } = require('../infraestructura/authMiddleware');
 
+router.post('/crear', authenticateToken, ServiceController.crearServicio);
+router.get('/', authenticateToken, ServiceController.obtenerServicios);
+router.get('/trabajador/:id', authenticateToken, ServiceController.obtenerServiciosPorTrabajador);
 
-router.post('/crear', ServiceController.crearServicio);
-router.get('/', ServiceController.obtenerServicios);
-router.get('/trabajador/:id', ServiceController.obtenerServiciosPorTrabajador);
-
-module.exports = router; 
+module.exports = router;

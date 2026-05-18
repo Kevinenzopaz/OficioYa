@@ -8,7 +8,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/infraestructura/app.js",
-    "dev": "nodemon src/infraestructura/app.js"
+    "dev": "nodemon src/infraestructura/app.js",
+    "seed": "node src/seeds/seedOficios.js",
+    "seed:all": "node src/seeds/seedAll.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

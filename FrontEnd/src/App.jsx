@@ -5,23 +5,29 @@ import 'react-toastify/dist/ReactToastify.css';
 import './App.css'
 import Login from './pages/Login/Login';
 import RegisterPage from './pages/ResgisterPage/registerPage'
-import Home from './pages/Home/Home'
+import Home from './pages/Home/home'
 import TrabajadorProfile from './pages/TrabajadorProfile/trabajadorProfile';
 import ServiciosTrabajador from './pages/ServiciosTrabajador/ServiciosTrabajador';
 import PerfilPublico from './pages/PerfilPublico/PerfilPublico';
-
+import BuscarOficio from './pages/BuscarOficio/buscarOficio';
+import TrabajadorNavbar from './Components/TrabajadorNavbar/TrabajadorNavbar';
+import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute';
 function App() {
 
   return (
     <>
+      <TrabajadorNavbar />
       <Routes>
+        {/* Rutas Públicas (No requieren login) */}
         <Route path="/" element={<RegisterPage />}></Route>
         <Route path="/login" element={<Login />}></Route>
-        <Route path="/home" element={<Home />}></Route>
-        <Route path="/trabajadorProfile" element={<TrabajadorProfile />}></Route>
-        <Route path="/trabajador/:id/servicios" element={<ServiciosTrabajador />} />
-        <Route path="/perfil-publico/:id" element={<PerfilPublico />} />
 
+        {/* Rutas Privadas (Requieren login obligatorio) */}
+        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>}></Route>
+        <Route path="/trabajadorProfile" element={<ProtectedRoute><TrabajadorProfile /></ProtectedRoute>} />
+        <Route path="/trabajador/:id/servicios/:oficio" element={<ProtectedRoute><ServiciosTrabajador /></ProtectedRoute>} />
+        <Route path="/perfil-publico/:id" element={<ProtectedRoute><PerfilPublico /></ProtectedRoute>} />
+        <Route path="/buscar" element={<ProtectedRoute><BuscarOficio /></ProtectedRoute>} />
       </Routes>
 
       <ToastContainer position="top-right" autoClose={3000} />

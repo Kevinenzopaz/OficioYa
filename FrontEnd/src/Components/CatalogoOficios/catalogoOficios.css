@@ -1,0 +1,163 @@
+/* =============================================
+   Catálogo de Oficios — Estilos
+   ============================================= */
+
+.catalogo-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.catalogo-header {
+    margin-bottom: 2rem;
+}
+
+.expertise-subtitle {
+    display: block;
+    color: #47709a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.expertise-title {
+    color: #1a2b3c;
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0;
+    font-family: 'Georgia', serif;
+}
+
+.catalogoContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ----- Card ----- */
+.oficioCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 240px;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: #214d7a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.oficioCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.oficioCard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.oficioTitle {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.oficioCard-arrow {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #93c5fd;
+    opacity: 0.9;
+    transition: transform 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.oficioCard:hover .oficioCard-arrow {
+    transform: translateX(4px);
+    color: #bfdbfe;
+}
+
+/* ----- View All Button ----- */
+.view-all-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.view-all-btn {
+    background: none;
+    border: none;
+    color: #47709a;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.view-all-btn:hover {
+    color: #214d7a;
+}
+
+.view-all-btn span {
+    transition: transform 0.2s ease;
+}
+
+.view-all-btn:hover span {
+    transform: translateX(4px);
+}
+
+
+/* ----- Estados ----- */
+.catalogo-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem;
+    color: #94a3b8;
+}
+
+.catalogo-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(99, 102, 241, 0.3);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.catalogo-error {
+    padding: 2rem;
+    text-align: center;
+    color: #f87171;
+    font-size: 0.9rem;
+}

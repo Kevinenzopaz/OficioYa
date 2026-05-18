@@ -17,6 +17,12 @@ const apiFetch = async (endpoint, options = {}) => {
 
     const data = await response.json();
 
+    if (response.status === 401 || response.status === 403) {
+      localStorage.removeItem("token"); 
+      window.location.href = "/login";  
+      throw new Error("Sesión expirada o token inválido");
+    }
+
     // 🔹 manejo global de errores
     if (!response.ok) {
       throw new Error(data.error || "Error en la request");
