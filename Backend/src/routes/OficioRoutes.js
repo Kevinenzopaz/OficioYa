@@ -7,23 +7,24 @@ const {
     actualizarOficio,
     eliminarOficio
 } = require('../controller/OficioController');
+const { authenticateToken } = require('../infraestructura/authMiddleware');
 
-// GET todos los oficios
+// GET todos los oficios 
 router.get('/', obtenerOficios);
 
-// GET un oficio por ID
-router.get('/:id', obtenerOficioPorId);
+// GET un oficio por ID (Protegido)
+router.get('/:id', authenticateToken, obtenerOficioPorId);
 
-// POST crear nuevo oficio
-router.post('/', crearOficio);
+// POST crear nuevo oficio (Protegido)
+router.post('/', authenticateToken, crearOficio);
 
-// PUT actualizar oficio por ID
-router.put('/:id', actualizarOficio);
+// PUT actualizar oficio por ID (Protegido)
+router.put('/:id', authenticateToken, actualizarOficio);
 
-// DELETE eliminar oficio por ID
-router.delete('/:id', eliminarOficio);
+// DELETE eliminar oficio por ID (Protegido)
+router.delete('/:id', authenticateToken, eliminarOficio);
 
-// Ruta legacy mantenida por compatibilidad
-router.get('/getOficios', obtenerOficios);
+// Ruta legacy mantenida por compatibilidad (Protegido)
+router.get('/getOficios', authenticateToken, obtenerOficios);
 
 module.exports = router;
