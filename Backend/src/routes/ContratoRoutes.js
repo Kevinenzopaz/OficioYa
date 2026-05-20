@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const contratoController = require('../controller/ContratoController');
+const { authenticateToken } = require('../infraestructura/authMiddleware');
+
+router.post('/crear', authenticateToken, contratoController.crearContrato);
+
+router.get('/mis-contratos', authenticateToken, contratoController.obtenerContratosTrabajador);
+
+module.exports = router;
