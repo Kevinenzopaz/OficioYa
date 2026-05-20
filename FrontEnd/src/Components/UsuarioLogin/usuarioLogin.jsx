@@ -30,6 +30,9 @@ export default function UsuarioLogin() {
         try {
             const data = { email, password };
             const response = await loginUsuario(data);
+            console.log(response)
+         
+            localStorage.setItem("id",response.usuario.id)
             navigate('/home')
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrio un error al iniciar sesión');
