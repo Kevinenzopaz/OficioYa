@@ -9,7 +9,7 @@
 
 .contratacion-content {
     width: 100%;
-    max-width: 650px;
+    max-width: 850px;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -175,7 +175,6 @@ textarea.form-input {
     border: 1px solid #cbd5e1;
 }
 
-/* --- Actions --- */
 .form-actions {
     display: flex;
     gap: 1rem;

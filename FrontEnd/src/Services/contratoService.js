@@ -8,3 +8,9 @@ export async function crearContrato(data) {
     body: JSON.stringify(data),
   });
 }
+
+export async function obtenerMisContratos() {
+  return await apiFetch(`${API_URL}/mis-contratos`, {
+    method: "GET"
+  });
+}
