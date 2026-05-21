@@ -278,3 +278,169 @@
   color: var(--text-muted);
   font-style: italic;
 }
+/* BOTON EDITAR */
+
+.btn-open-edit{
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #111827;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-open-edit:hover{
+  transform: scale(1.02);
+  background: #1f2937;
+}
+
+/* BOTON GUARDAR */
+
+.btn-save{
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-save:hover{
+  background: #1d4ed8;
+}
+
+/* BOTON CAMBIAR PASSWORD */
+
+.btn-password{
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #f59e0b;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-password:hover{
+  background: #d97706;
+}
+
+/* BOTON CANCELAR */
+
+.btn-cancel{
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #e5e7eb;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cancel:hover{
+  background: #d1d5db;
+}
+
+/* MODAL */
+
+.edit-modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+/* CONTENIDO MODAL */
+
+.edit-modal-content{
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  box-sizing: border-box;
+  animation: modalFade 0.2s ease;
+}
+
+/* TITULO */
+
+.edit-modal-content h3{
+  margin: 0 0 20px 0;
+  font-size: 22px;
+  color: #111827;
+  text-align: center;
+}
+
+/* FORM */
+
+.edit-form{
+  display: flex;
+  flex-direction: column;
+}
+
+/* INPUTS */
+
+.form-group{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-group label{
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input{
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  font-size: 15px;
+}
+
+.form-group input:focus{
+  border-color: #2563eb;
+}
+
+/* ANIMACION */
+
+@keyframes modalFade{
+  from{
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to{
+    opacity: 1;
+    transform: scale(1);
+  }
+}
