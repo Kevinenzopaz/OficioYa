@@ -15,6 +15,8 @@ export default function FormularioContratacion() {
     const [trabajador, setTrabajador] = useState(null);
     const [isDragging, setIsDragging] = useState(false);
     
+    const [emptyFields, setEmptyFields] = useState([]);
+    
     const [formData, setFormData] = useState({
         titulo: '',
         descripcion: '',
@@ -36,19 +38,21 @@ export default function FormularioContratacion() {
         fetchTrabajador();
     }, [id]);
 
-    const handleInputChange = (e) => { // Validación específica para el campo teléfono
+    const handleInputChange = (e) => {
         const { name, value } = e.target;
-    
+
         if (name === 'telefono') {
             if (value.length > 18) return;
-    
             if (value.includes('  ')) return;
-    
             if (!/^\+?[0-9\s]*$/.test(value)) {
                 return; 
             }
         }
-    
+
+        if (emptyFields.includes(name)) {
+            setEmptyFields(emptyFields.filter(field => field !== name));
+        }
+
         setFormData({
             ...formData,
             [name]: value
@@ -67,7 +71,6 @@ export default function FormularioContratacion() {
 
     const processFiles = (files) => {
         const validFiles = Array.from(files).filter(file => {
-            // Validamos tipo y tamaño (Max 2MB para no explotar Mongo)
             if (!file.type.startsWith('image/')) {
                 toast.warning('Solo se permiten imágenes');
                 return false;
@@ -107,7 +110,16 @@ export default function FormularioContratacion() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!formData.titulo || !formData.descripcion || !formData.telefono || !formData.ubicacion) {
+        setEmptyFields([]); 
+
+        const currentEmptyFields = [];
+        if (!formData.titulo.trim()) currentEmptyFields.push('titulo');
+        if (!formData.descripcion.trim()) currentEmptyFields.push('descripcion');
+        if (!formData.telefono.trim()) currentEmptyFields.push('telefono');
+        if (!formData.ubicacion.trim()) currentEmptyFields.push('ubicacion');
+
+        if (currentEmptyFields.length > 0) {
+            setEmptyFields(currentEmptyFields);
             return toast.warning("Complete los campos obligatorios");
         }
 
@@ -156,13 +168,16 @@ export default function FormularioContratacion() {
                     <h1 className="form-title">Formulario de Contratación</h1>
                     <p className="form-subtitle">Complete los detalles técnicos para iniciar la orden de servicio.</p>
 
-                    <form onSubmit={handleSubmit}>
+                    <form onSubmit={handleSubmit} noValidate>
                         <div className="form-group">
-                            <label>Título de la tarea</label>
+                            <label>
+                                Título de la tarea 
+                                <span className="required-asterisk">(*)</span>
+                            </label>
                             <input 
                                 type="text" 
                                 name="titulo"
-                                className="form-input" 
+                                className={`form-input ${emptyFields.includes('titulo') ? 'input-error' : ''}`}
                                 placeholder="Ej: Remodelación panel principal cocina" 
                                 value={formData.titulo}
                                 onChange={handleInputChange}
@@ -170,10 +185,13 @@ export default function FormularioContratacion() {
                         </div>
 
                         <div className="form-group">
-                            <label>Descripción detallada</label>
+                            <label>
+                                Descripción detallada 
+                                <span className="required-asterisk">(*)</span>
+                            </label>
                             <textarea 
                                 name="descripcion"
-                                className="form-input" 
+                                className={`form-input ${emptyFields.includes('descripcion') ? 'input-error' : ''}`}
                                 placeholder="Describa el trabajo solicitado, incluyendo especificaciones de materiales o requerimientos especiales..."
                                 value={formData.descripcion}
                                 onChange={handleInputChange}
@@ -181,11 +199,14 @@ export default function FormularioContratacion() {
                         </div>
 
                         <div className="form-group">
-                            <label>Teléfono de contacto</label>
+                            <label>
+                                Teléfono de contacto 
+                                <span className="required-asterisk">(*)</span>
+                            </label>
                             <input 
                                 type="text" 
                                 name="telefono"
-                                className="form-input" 
+                                className={`form-input ${emptyFields.includes('telefono') ? 'input-error' : ''}`}
                                 placeholder="📞 +54 11 0000 0000" 
                                 value={formData.telefono}
                                 onChange={handleInputChange}
@@ -193,11 +214,14 @@ export default function FormularioContratacion() {
                         </div>
 
                         <div className="form-group">
-                            <label>Ubicación (Barrio, Ciudad)</label>
+                            <label>
+                                Ubicación (Barrio, Ciudad) 
+                                <span className="required-asterisk">(*)</span>
+                            </label>
                             <input 
                                 type="text" 
                                 name="ubicacion"
-                                className="form-input" 
+                                className={`form-input ${emptyFields.includes('ubicacion') ? 'input-error' : ''}`}
                                 placeholder="📍 Ej: Palermo Soho, CABA" 
                                 value={formData.ubicacion}
                                 onChange={handleInputChange}
