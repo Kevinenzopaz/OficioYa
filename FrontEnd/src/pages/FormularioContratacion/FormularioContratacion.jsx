@@ -40,6 +40,14 @@ export default function FormularioContratacion() {
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
+        
+        if (value.startsWith(' ')) {
+            value = value.trimStart();
+        }
+        
+        if (value.includes('  ')) {
+            return; 
+        }
 
         if (name === 'telefono') {
             if (value.length > 18) return;
