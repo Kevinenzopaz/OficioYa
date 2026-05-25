@@ -67,6 +67,13 @@ export default function FormularioContratacion() {
         });
     };
 
+    const handleRemoveImage = (indexToRemove) => {
+        setFormData(prev => ({
+            ...prev,
+            fotosBase64: prev.fotosBase64.filter((_, index) => index !== indexToRemove)
+        }));
+    };
+
     const onDragOver = (e) => {
         e.preventDefault();
         setIsDragging(true);
@@ -265,7 +272,23 @@ export default function FormularioContratacion() {
                             {formData.fotosBase64.length > 0 && (
                                 <div className="preview-container">
                                     {formData.fotosBase64.map((src, idx) => (
-                                        <img key={idx} src={src} alt="Preview" className="img-preview" />
+                                        <div key={idx} className="preview-image-wrapper">
+                                            <img src={src} alt="Preview" className="img-preview" />
+                                            <button 
+                                                type="button" 
+                                                className="btn-remove-image" 
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleRemoveImage(idx);
+                                                }}
+                                                title="Eliminar imagen"
+                                            >
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     ))}
                                 </div>
                             )}

@@ -14,3 +14,9 @@ export async function obtenerMisContratos() {
     method: "GET"
   });
 }
+
+export async function obtenerMisSolicitudes() {
+  return await apiFetch(`${API_URL}/mis-solicitudes`, {
+    method: "GET"
+  });
+}

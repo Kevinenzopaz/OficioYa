@@ -3,12 +3,15 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { loginUsuario } from '../../Services/usuarioService';
+import { useContext } from 'react';
+import { UserContext } from '../../context/trabajadorContext';
 
 export default function UsuarioLogin() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
     const [emptyFields, setEmptyFields] = useState([]);
+    const { setContextData } = useContext(UserContext);
 
     const navigate = useNavigate();
 
@@ -30,10 +33,17 @@ export default function UsuarioLogin() {
         try {
             const data = { email, password };
             const response = await loginUsuario(data);
-            console.log(response)
+            console.log(response);
          
-            localStorage.setItem("id",response.usuario.id)
-            navigate('/home')
+            localStorage.setItem("id", response.usuario.id);
+         
+            setContextData({
+                id: response.usuario.id,
+                email: response.usuario.email,
+                rol: response.usuario.rol 
+            })
+            
+            navigate('/home');
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrio un error al iniciar sesión');
         }

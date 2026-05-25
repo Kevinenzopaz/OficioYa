@@ -22,10 +22,15 @@ export default function TrabajadorLogin() {
         try {
             const data = { email, password };
             const result = await loginTrabajador(data);
-            console.log(result)
-            setContextData(result)
-            navigate('/trabajadorProfile')
+            console.log(result);
+            
+            setContextData({
+                id: result.usuario.id,
+                email: result.usuario.email,
+                rol: result.usuario.rol 
+            });
 
+            navigate('/trabajadorProfile');
         } catch (error) {
             setErrorMessage(error.message || 'Ocurrió un error al iniciar sesión');
         }
