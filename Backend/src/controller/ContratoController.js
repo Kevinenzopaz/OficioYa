@@ -35,17 +35,18 @@ async function obtenerContratoPorId(req, res) {
     }
 }
 
-const actualizarEstadoContrato = async (contratoId, nuevoEstado, userIdSolicitante) => {
-
-    const contrato = await Contrato.findById(contratoId);
-    if (!contrato) throw new Error("Contrato no encontrado");
-
-    if (contrato.trabajadorId !== userIdSolicitante) {
-        throw new Error("No tienes permiso para modificar este contrato");
+async function actualizarEstadoContrato(req, res) {
+    try {
+        const {id} = req.params;
+        const { estado } = req.body;
+        const result = await contratoService.actualizarEstadoContrato(id, estado);
+        res.status(200).json({
+            message: "Contrato actualizado correctamente",
+            contrato: result
+        });
+    } catch (error) {
+        res.status(400).json({ error: error.message });
     }
-
-    contrato.estado = nuevoEstado;
-    return await contrato.save();
 };
 
 async function obtenerContratosUsuario(req, res) {
