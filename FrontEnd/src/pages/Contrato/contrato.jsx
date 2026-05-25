@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import apiFetch from '../../Services/apiClient';
 import './contrato.css';
+import { useContext } from 'react';
+import { UserContext } from '../../context/trabajadorContext';
 
 const Contrato = () => {
   const { id } = useParams();
@@ -10,6 +12,8 @@ const Contrato = () => {
   const [contrato, setContrato] = useState(null);
   const [loading, setLoading] = useState(true);
   const [imagenSeleccionada, setImagenSeleccionada] = useState(null);
+  const { contextData } = useContext(UserContext);
+  const isTrabajador = contextData?.rol === 'trabajador';
 
   useEffect(() => {
     const cargarContrato = async () => {
@@ -115,6 +119,7 @@ const Contrato = () => {
             </span>
           </div>
 
+         {isTrabajador ? (
           <div className="action-panel">
             <p className="action-hint">Seleccione una acción para esta solicitud:</p>
             
@@ -142,6 +147,11 @@ const Contrato = () => {
               Rechazar Solicitud
             </button>
           </div>
+         ) : (
+          <div className="action-panel" style={{ textAlign: 'center', color: '#64748b' }}>
+            <p>El profesional revisará los datos de tu solicitud y te enviará una respuesta a la brevedad.</p>
+          </div>
+         )}
         </aside>
       </div>
 

@@ -227,6 +227,7 @@
 .estado-pendiente { background-color: #fef3c7; color: #b45309; }
 .estado-revision { background-color: #e0e7ff; color: #1d4ed8; }
 .estado-aceptado { background-color: #dcfce3; color: #15803d; }
+.estado-rechazado { background-color: #fee2e2; color: #b91c1c; }
 
 .empty-contratos {
   padding: 20px;

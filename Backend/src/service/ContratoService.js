@@ -45,9 +45,15 @@ const actualizarEstadoContrato = async (contratoId, nuevoEstado) => {
     return contrato;
 };
 
+const obtenerContratosPorUsuario = async (usuarioId) => {
+    const contratos = await Contrato.find({ usuarioId }).sort({ fechaCreacion: -1 });
+    return contratos;
+};
+
 module.exports = {
     crearContrato,
     obtenerContratosPorTrabajador,
     obtenerContratoPorId,
-    actualizarEstadoContrato
+    actualizarEstadoContrato,
+    obtenerContratosPorUsuario
 };
