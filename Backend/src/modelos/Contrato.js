@@ -12,11 +12,11 @@ const contratoSchema = new Schema({
     },
     servicioTitulo: { 
         type: String, 
-        required: true // Ej: "Instalación Eléctrica Integral"
+        required: true
     },
     titulo: { 
         type: String, 
-        required: true // Ej: "Remodelación panel principal cocina"
+        required: true 
     },
     descripcion: { 
         type: String, 
@@ -30,6 +30,8 @@ const contratoSchema = new Schema({
         type: String, 
         required: true 
     },
+    fotos: [{ type: String }],
+    
     estado: {
         type: String,
         enum: ['pendiente', 'revision', 'aceptado', 'rechazado'],

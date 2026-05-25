@@ -1,7 +1,7 @@
 const Contrato = require('../modelos/Contrato');
 
 const crearContrato = async (data) => {
-    const { usuarioId, trabajadorId, servicioTitulo, titulo, descripcion, telefono, ubicacion } = data;
+    const { usuarioId, trabajadorId, servicioTitulo, titulo, descripcion, telefono, ubicacion, fotos } = data; 
 
     if (!usuarioId || !trabajadorId || !titulo || !descripcion || !telefono || !ubicacion) {
         throw new Error("Todos los campos del formulario son obligatorios");
@@ -14,7 +14,8 @@ const crearContrato = async (data) => {
         titulo,
         descripcion,
         telefono,
-        ubicacion
+        ubicacion,
+        fotos
     });
 
     return await nuevoContrato.save();
@@ -25,7 +26,28 @@ const obtenerContratosPorTrabajador = async (trabajadorId) => {
     return contratos;
 };
 
+const obtenerContratoPorId = async (contratoId) => {
+    const contrato = await Contrato.findById(contratoId);
+    if (!contrato) throw new Error("Contrato no encontrado");
+    return contrato;
+};
+
+const actualizarEstadoContrato = async (contratoId, nuevoEstado) => {
+    if (!['pendiente', 'aceptado', 'rechazado', 'revision'].includes(nuevoEstado)) {
+        throw new Error("Estado inválido");
+    }
+    const contrato = await Contrato.findByIdAndUpdate(
+        contratoId,
+        { estado: nuevoEstado },
+        { new: true }
+    );
+    if (!contrato) throw new Error("Contrato no encontrado");
+    return contrato;
+};
+
 module.exports = {
     crearContrato,
-    obtenerContratosPorTrabajador
+    obtenerContratosPorTrabajador,
+    obtenerContratoPorId,
+    actualizarEstadoContrato
 };
