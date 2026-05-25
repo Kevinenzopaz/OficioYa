@@ -12,6 +12,9 @@ import PerfilPublico from './pages/PerfilPublico/PerfilPublico';
 import BuscarOficio from './pages/BuscarOficio/buscarOficio';
 import TrabajadorNavbar from './Components/TrabajadorNavbar/TrabajadorNavbar';
 import ProtectedRoute from './Components/ProtectedRoute/ProtectedRoute';
+import UserProfile from './pages/UserProfile/userProfile';
+import FormularioContratacion from './pages/FormularioContratacion/FormularioContratacion';
+import Contrato from './pages/Contrato/contrato';
 function App() {
 
   return (
@@ -28,6 +31,9 @@ function App() {
         <Route path="/trabajador/:id/servicios/:oficio" element={<ProtectedRoute><ServiciosTrabajador /></ProtectedRoute>} />
         <Route path="/perfil-publico/:id" element={<ProtectedRoute><PerfilPublico /></ProtectedRoute>} />
         <Route path="/buscar" element={<ProtectedRoute><BuscarOficio /></ProtectedRoute>} />
+        <Route path="/userProfile" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+        <Route path="/contratar/:id" element={<ProtectedRoute><FormularioContratacion /></ProtectedRoute>} />
+        <Route path="/gestion-contrato/:id" element={<ProtectedRoute><Contrato /></ProtectedRoute>} />
       </Routes>
 
       <ToastContainer position="top-right" autoClose={3000} />

@@ -39,3 +39,54 @@ export const loginUsuario = async (usuario) => {
 
     return data;
 }
+export const getUsuario = async () => {
+
+    const token = localStorage.getItem("token");
+
+    const id = (localStorage.getItem("id"));
+
+    const response = await fetch(`${API_URL}/obtenerUsuario/${id}`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Error al obtener usuario');
+    }
+
+    return data;
+}
+export const setPhoto = async (imagen) => {
+
+    const token = localStorage.getItem("token");
+
+    const id = localStorage.getItem("id");
+
+    const formData = new FormData();
+
+    formData.append("foto", imagen);
+
+    const response = await fetch(
+        `${API_URL}/usuarios/${id}/foto`,
+        {
+            method: 'PUT',
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            body: formData
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Error al actualizar foto');
+    }
+
+    return data;
+}

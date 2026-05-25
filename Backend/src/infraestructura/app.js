@@ -4,9 +4,10 @@ const mongoose = require('mongoose');
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
-// 🔗 RUTAS
+// RUTAS
 const trabajadorRoutes = require('../routes/trabajadorRoutes');
 app.use('/trabajador', trabajadorRoutes);
 
@@ -14,13 +15,17 @@ app.use('/trabajador', trabajadorRoutes);
 const usuarioRoutes = require('../routes/UsuarioRoutes')
 app.use('/usuario', usuarioRoutes);
 
-//Rutas Servicio
+// Rutas Servicio
 const servicioRoutes = require('../routes/ServicioRoutes')
 app.use('/servicio', servicioRoutes)
 
-//Rutas oficio
+// Rutas oficio
 const oficioRoutes = require('../routes/OficioRoutes')
 app.use('/oficios',oficioRoutes)
+
+// Rutas Contrato
+const contratoRoutes = require('../routes/ContratoRoutes');
+app.use('/contrato', contratoRoutes);
 
 // Conexión a MongoDB
 mongoose.connect('mongodb://localhost:27017/oficioYA');
