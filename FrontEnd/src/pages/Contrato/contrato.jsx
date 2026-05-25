@@ -40,8 +40,7 @@ const Contrato = () => {
       setContrato({ ...contrato, estado: nuevoEstado });
       toast.success(mensajeExito);
       
-      if (nuevoEstado === 'aceptado') navigate('/trabajadorProfile');
-      if (nuevoEstado === 'rechazado') navigate('/home');
+      if (nuevoEstado === 'aceptado' || nuevoEstado === 'rechazado') navigate('/trabajadorProfile');
       
     } catch (err) {
       toast.error('Error al actualizar la solicitud');
