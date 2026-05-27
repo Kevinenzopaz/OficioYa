@@ -37,7 +37,7 @@ async function obtenerContratoPorId(req, res) {
 
 async function actualizarEstadoContrato(req, res) {
     try {
-        const { id } = req.params;
+        const {id} = req.params;
         const { estado } = req.body;
         const result = await contratoService.actualizarEstadoContrato(id, estado);
         res.status(200).json({
@@ -47,11 +47,22 @@ async function actualizarEstadoContrato(req, res) {
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
+};
+
+async function obtenerContratosUsuario(req, res) {
+    try {
+        const usuarioId = req.user.userId;
+        const result = await contratoService.obtenerContratosPorUsuario(usuarioId);
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
 }
 
 module.exports = {
     crearContrato,
     obtenerContratosTrabajador,
     obtenerContratoPorId,
-    actualizarEstadoContrato
+    actualizarEstadoContrato,
+    obtenerContratosUsuario
 };
