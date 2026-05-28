@@ -50,10 +50,45 @@ const obtenerContratosPorUsuario = async (usuarioId) => {
     return contratos;
 };
 
+const obtenerContratosPorEstado = async (usuarioId, estado) => {
+     console.log(typeof usuarioId);
+    console.log(usuarioId);
+
+    console.log(typeof estado);
+    console.log(estado);
+   const contratos = await Contrato.find({
+    usuarioId: String(usuarioId).trim(),
+     estado: estado.trim()
+});
+
+console.log(contratos);
+
+    return contratos;
+};
+const obtenerContratosPendientes = async (usuarioId) => {
+    return await obtenerContratosPorEstado(usuarioId, 'pendiente');
+};
+
+const obtenerContratosRechazados = async (usuarioId) => {
+    return await obtenerContratosPorEstado(usuarioId, 'rechazado');
+};
+
+const obtenerContratosRevision = async (usuarioId) => {
+    return await obtenerContratosPorEstado(usuarioId, 'revision');
+};
+
+const obtenerContratosAceptados = async (usuarioId) => {
+    return await obtenerContratosPorEstado(usuarioId, 'aceptado');
+};
+
 module.exports = {
     crearContrato,
     obtenerContratosPorTrabajador,
     obtenerContratoPorId,
     actualizarEstadoContrato,
-    obtenerContratosPorUsuario
+    obtenerContratosPorUsuario,
+    obtenerContratosPendientes,
+    obtenerContratosRechazados,
+    obtenerContratosRevision,
+    obtenerContratosAceptados
 };

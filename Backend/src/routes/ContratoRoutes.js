@@ -12,6 +12,10 @@ router.get('/mis-solicitudes', authenticateToken, contratoController.obtenerCont
 router.get('/:id', authenticateToken, contratoController.obtenerContratoPorId);
 
 router.put('/:id', authenticateToken, contratoController.actualizarEstadoContrato);
+router.get('/trabajador/:trabajadorId/revision', contratoController.getContratosEnRevision);
 
+router.get('/trabajador/:trabajadorId/rechazados', contratoController.getContratosRechazados);
+
+router.get('/trabajador/:trabajadorId/aceptados', contratoController.getContratosAceptados);
 
 module.exports = router;

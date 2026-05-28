@@ -28,8 +28,52 @@ async function loginUsuario(req, res) {
         res.status(400).json({ error: error.message });
     }
 }
+async function obtenerUsuario(req, res) {
 
+    try {
+
+        const { id } = req.params;
+
+        const usuario = await usuarioService.obtenerUsuario(id);
+
+        res.status(200).json(usuario);
+
+    } catch (error) {
+
+        res.status(400).json({
+            error: error.message
+        });
+    }
+}
+
+
+async function setPhoto(req, res) {
+
+    try {
+
+        const { id } = req.params;
+
+        const {fotoPerfil} = req.params;
+
+        const usuarioActualizado =
+            await usuarioService.setPhoto(
+                id,
+                fotoPerfil
+            );
+
+        res.status(200).json(usuarioActualizado);
+
+    } catch (error) {
+
+        res.status(400).json({
+            error: error.message
+        });
+
+    }
+}
 module.exports = {
     crearUsuario,
-    loginUsuario
+    loginUsuario,
+    obtenerUsuario,
+    setPhoto
 };

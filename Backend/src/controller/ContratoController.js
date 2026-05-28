@@ -59,10 +59,48 @@ async function obtenerContratosUsuario(req, res) {
     }
 }
 
+
+const getContratosEnRevision = async (req, res) => {
+    try {
+        const { trabajadorId } = req.params;
+
+        const contratos = await contratoService.obtenerContratosRevision(trabajadorId);
+
+        res.status(200).json(contratos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+const getContratosRechazados = async (req, res) => {
+    try {
+        const { trabajadorId } = req.params;
+
+        const contratos = await contratoService.obtenerContratosRechazados(trabajadorId);
+
+        res.status(200).json(contratos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+const getContratosAceptados = async (req, res) => {
+    try {
+        const { trabajadorId } = req.params;
+
+        const contratos = await contratoService.obtenerContratosAceptados(trabajadorId);
+
+        res.status(200).json(contratos);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
 module.exports = {
     crearContrato,
     obtenerContratosTrabajador,
     obtenerContratoPorId,
     actualizarEstadoContrato,
-    obtenerContratosUsuario
+    obtenerContratosUsuario,
+    getContratosAceptados,
+    getContratosEnRevision,
+    getContratosRechazados
 };

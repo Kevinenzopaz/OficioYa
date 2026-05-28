@@ -66,8 +66,54 @@ const loginUsuario = async (data) => {
         token: token
     };
 }
+const obtenerUsuario = async (id) => {
 
+    if (!id) {
+        throw new Error("El id es obligatorio");
+    }
+
+    const usuario = await Usuario
+        .findById(id)
+        .select('-password')
+        .lean();
+
+    if (!usuario) {
+        throw new Error("Usuario no encontrado");
+    }
+
+    if (
+        usuario.fotoPerfil &&
+        usuario.fotoPerfil.data
+    ) {
+
+        const base64 =
+            usuario.fotoPerfil.data.toString('base64');
+
+        usuario.fotoPerfil =
+            `data:${usuario.fotoPerfil.contentType};base64,${base64}`;
+    }
+
+    return usuario;
+};
+
+
+const setPhoto = async (id, fotoPerfil) => {
+
+    const usuario = await Usuario.findById(id);
+
+    if (!usuario) {
+        throw new Error("Usuario no encontrado");
+    }
+
+    usuario.fotoPerfil = fotoPerfil;
+
+    await usuario.save();
+
+    return usuario;
+}
 module.exports = {
     crearUsuario,
-    loginUsuario
+    loginUsuario,
+    obtenerUsuario,
+    setPhoto
 }

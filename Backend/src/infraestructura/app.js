@@ -26,7 +26,8 @@ app.use('/oficios',oficioRoutes)
 // Rutas Contrato
 const contratoRoutes = require('../routes/ContratoRoutes');
 app.use('/contrato', contratoRoutes);
-
+const reseniaRoutes= require('../routes/ReseniaRoutes')
+app.use('/resenia',reseniaRoutes)
 // Conexión a MongoDB
 mongoose.connect('mongodb://localhost:27017/oficioYA');
 
