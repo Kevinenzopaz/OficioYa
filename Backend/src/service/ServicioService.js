@@ -73,8 +73,48 @@ const obtenerServiciosPorTrabajador = async (trabajadorId) => {
     }
 }
 
+const agregarImagenServicio = async (servicioId, trabajadorId, imageBase64) => {
+    const servicio = await Servicio.findById(servicioId);
+    if (!servicio) {
+        throw new Error("Servicio no encontrado");
+    }
+
+    if (servicio.trabajadorId !== trabajadorId) {
+        throw new Error("No tenés permiso para modificar este servicio");
+    }
+
+    if (!imageBase64 || typeof imageBase64 !== 'string') {
+        throw new Error("La imagen es requerida");
+    }
+
+    servicio.images.push(imageBase64);
+    await servicio.save();
+    return servicio;
+};
+
+const eliminarImagenServicio = async (servicioId, trabajadorId, imageIndex) => {
+    const servicio = await Servicio.findById(servicioId);
+    if (!servicio) {
+        throw new Error("Servicio no encontrado");
+    }
+
+    if (servicio.trabajadorId !== trabajadorId) {
+        throw new Error("No tenés permiso para modificar este servicio");
+    }
+
+    if (imageIndex < 0 || imageIndex >= servicio.images.length) {
+        throw new Error("Índice de imagen inválido");
+    }
+
+    servicio.images.splice(imageIndex, 1);
+    await servicio.save();
+    return servicio;
+};
+
 module.exports = {
     crearServicio,
     obtenerServicios,
-    obtenerServiciosPorTrabajador
+    obtenerServiciosPorTrabajador,
+    agregarImagenServicio,
+    eliminarImagenServicio
 };
