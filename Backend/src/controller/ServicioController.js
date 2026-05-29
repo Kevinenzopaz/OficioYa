@@ -31,8 +31,34 @@ async function obtenerServiciosPorTrabajador(req, res) {
     }
 }
 
+async function agregarImagenServicio(req, res) {
+    try {
+        const { id } = req.params;
+        const { imageBase64 } = req.body;
+        const trabajadorId = req.user.userId;
+        const result = await servicioService.agregarImagenServicio(id, trabajadorId, imageBase64);
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+}
+
+async function eliminarImagenServicio(req, res) {
+    try {
+        const { id } = req.params;
+        const { imageIndex } = req.body;
+        const trabajadorId = req.user.userId;
+        const result = await servicioService.eliminarImagenServicio(id, trabajadorId, imageIndex);
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+}
+
 module.exports = {
     crearServicio,
     obtenerServicios,
-    obtenerServiciosPorTrabajador
+    obtenerServiciosPorTrabajador,
+    agregarImagenServicio,
+    eliminarImagenServicio
 }

@@ -12,7 +12,8 @@ const servicioSchema = new Schema({
         required: true
     },
     descripcion: String,
-    trabajadorId: String
+    trabajadorId: String,
+    images: { type: [String], default: [] }
 })
 
 const Servicio = mongoose.model('Servicio', servicioSchema);
