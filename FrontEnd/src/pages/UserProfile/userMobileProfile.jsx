@@ -1,9 +1,23 @@
 import { useState, useContext, useEffect } from 'react';
-import { UserContext } from '../../context/trabajadorContext'; 
+import { UserContext } from '../../context/trabajadorContext';
 import './userMobileProfile.css';
-import { getUsuario, setPhoto } from '../../Services/usuarioService';
 
-export default function UserMobileProfile(){
+import {
+  getUsuario,
+  setPhoto
+} from '../../Services/usuarioService';
+
+import {
+  obtenerContratosEnRevision,
+  obtenerContratosRechazados,
+  obtenerContratosAceptados
+} from '../../Services/contratoService';
+
+import {
+  crearResenia
+} from '../../Services/reseniaService';
+
+export default function UserMobileProfile() {
 
   const [usuario, setUsuario] = useState();
 
@@ -14,6 +28,27 @@ export default function UserMobileProfile(){
   const [openEdit, setOpenEdit] = useState(false);
 
   const [openPassword, setOpenPassword] = useState(false);
+
+  const [openResenia, setOpenResenia] =
+    useState(false);
+
+  const [
+    contratoSeleccionado,
+    setContratoSeleccionado
+  ] = useState(null);
+
+  const [reseniaData, setReseniaData] =
+    useState({
+      descripcion: '',
+      puntaje: 1,
+      fotos: []
+    });
+
+  const [contratos, setContratos] = useState({
+    pendientes: [],
+    aceptados: [],
+    rechazados: []
+  });
 
   const [formData, setFormData] = useState({
     nombre: '',
@@ -31,7 +66,7 @@ export default function UserMobileProfile(){
 
   useEffect(() => {
 
-    const userData = async () => {
+    const cargarDatos = async () => {
 
       try {
 
@@ -45,16 +80,33 @@ export default function UserMobileProfile(){
           email: data.email || ''
         });
 
+        const [
+          contratosRevision,
+          contratosAceptados,
+          contratosRechazados
+        ] = await Promise.all([
+          obtenerContratosEnRevision(),
+          obtenerContratosAceptados(),
+          obtenerContratosRechazados()
+        ]);
+
+        setContratos({
+          pendientes: contratosRevision || [],
+          aceptados: contratosAceptados || [],
+          rechazados: contratosRechazados || []
+        });
+
       } catch (error) {
 
         console.error(
           "Error al obtener los datos del usuario",
           error
         );
+
       }
     };
 
-    userData();
+    cargarDatos();
 
   }, []);
 
@@ -81,36 +133,61 @@ export default function UserMobileProfile(){
     }
   };
 
-  const contratos = {
+  const handleFotosResenia = (e) => {
 
-    pendientes: [
+    setReseniaData({
+      ...reseniaData,
+      fotos: Array.from(e.target.files)
+    });
+  };
 
-      {
-        id: 1,
-        titulo: 'Instalación Eléctrica',
-        pro: 'Ing. Carlos Ruiz',
-        fecha: '24 Mayo, 2024',
-        status: 'PENDIENTE',
-        icon: 'bolt'
-      },
+  const handleCrearResenia = async () => {
 
-      {
-        id: 2,
-        titulo: 'Revisión Tuberías',
-        pro: 'Mario Fontanero',
-        fecha: '28 Mayo, 2024',
-        status: 'PENDIENTE',
-        icon: 'edit'
-      },
-    ],
+    try {
 
-    aceptados: [],
+      await crearResenia({
 
-    rechazados: []
+        contratoId:
+          contratoSeleccionado._id,
+
+        trabajadorId:
+          contratoSeleccionado.trabajadorId,
+
+        usuarioId:
+          contratoSeleccionado.usuarioId,
+
+        descripcion:
+          reseniaData.descripcion,
+
+        puntaje:
+          reseniaData.puntaje,
+
+        fotos:
+          reseniaData.fotos
+
+      });
+
+      alert("Reseña creada");
+
+      setOpenResenia(false);
+
+      setReseniaData({
+        descripcion: '',
+        puntaje: 1,
+        fotos: []
+      });
+
+    } catch (error) {
+
+      console.log(error);
+
+      alert("Error al crear reseña");
+
+    }
   };
 
   const tabs = [
-    { id: 'pendientes', label: 'Pendientes' },
+    { id: 'pendientes', label: 'Revision' },
     { id: 'aceptados', label: 'Aceptados' },
     { id: 'rechazados', label: 'Rechazados' }
   ];
@@ -120,8 +197,6 @@ export default function UserMobileProfile(){
     <div className="user-mobile-profile">
 
       <main className="mobile-content">
-
-        {/* PROFILE */}
 
         <section className="profile-hero-card">
 
@@ -135,8 +210,6 @@ export default function UserMobileProfile(){
             />
 
           </div>
-
-          {/* IMAGEN GRANDE */}
 
           {
             openImage && (
@@ -173,8 +246,6 @@ export default function UserMobileProfile(){
 
           </div>
 
-          {/* CAMBIAR FOTO */}
-
           <label
             htmlFor="upload-photo-mobile"
             className="btn-edit-profile"
@@ -192,222 +263,16 @@ export default function UserMobileProfile(){
             onChange={handlePhoto}
           />
 
-          {/* EDITAR */}
-
           <button
             className="btn-open-edit"
             onClick={() => setOpenEdit(true)}
           >
-
-            
 
             Editar
 
           </button>
 
         </section>
-{/* MODAL EDITAR */}
-
-{
-  openEdit && (
-
-    <div
-      className="edit-modal"
-      onClick={() => setOpenEdit(false)}
-    >
-
-      <div
-        className="edit-modal-content"
-        onClick={(e) => e.stopPropagation()}
-      >
-
-        <h3>Editar Perfil</h3>
-
-        <form className="edit-form">
-
-          <div className="form-group">
-
-            <label>Nombre</label>
-
-            <input
-              type="text"
-              value={formData.nombre}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  nombre: e.target.value
-                })
-              }
-            />
-
-          </div>
-
-          <div className="form-group">
-
-            <label>Apellido</label>
-
-            <input
-              type="text"
-              value={formData.apellido}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  apellido: e.target.value
-                })
-              }
-            />
-
-          </div>
-
-          <div className="form-group">
-
-            <label>Email</label>
-
-            <input
-              type="email"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  email: e.target.value
-                })
-              }
-            />
-
-          </div>
-
-          <div className="form-buttons">
-
-            <button
-              type="button"
-              className="btn-save"
-            >
-
-              Guardar Cambios
-
-            </button>
-
-            <button
-              type="button"
-              className="btn-password"
-              onClick={() => {
-
-                setOpenEdit(false);
-
-                setOpenPassword(true);
-
-              }}
-            >
-
-              Cambiar Contraseña
-
-            </button>
-
-            <button
-              type="button"
-              className="btn-cancel"
-              onClick={() => setOpenEdit(false)}
-            >
-
-              Cancelar
-
-            </button>
-
-          </div>
-
-        </form>
-
-      </div>
-
-    </div>
-  )
-}
-
-{/* MODAL PASSWORD */}
-
-{
-  openPassword && (
-
-    <div
-      className="edit-modal"
-      onClick={() => setOpenPassword(false)}
-    >
-
-      <div
-        className="edit-modal-content"
-        onClick={(e) => e.stopPropagation()}
-      >
-
-        <h3>Cambiar Contraseña</h3>
-
-        <form className="edit-form">
-
-          <div className="form-group">
-
-            <label>Contraseña Actual</label>
-
-            <input
-              type="password"
-              value={passwordData.actual}
-              onChange={(e) =>
-                setPasswordData({
-                  ...passwordData,
-                  actual: e.target.value
-                })
-              }
-            />
-
-          </div>
-
-          <div className="form-group">
-
-            <label>Nueva Contraseña</label>
-
-            <input
-              type="password"
-              value={passwordData.nueva}
-              onChange={(e) =>
-                setPasswordData({
-                  ...passwordData,
-                  nueva: e.target.value
-                })
-              }
-            />
-
-          </div>
-
-          <div className="form-buttons">
-
-            <button
-              type="button"
-              className="btn-save"
-            >
-
-              Cambiar Contraseña
-
-            </button>
-
-            <button
-              type="button"
-              className="btn-cancel"
-              onClick={() => setOpenPassword(false)}
-            >
-
-              Cancelar
-
-            </button>
-
-          </div>
-
-        </form>
-
-      </div>
-
-    </div>
-  )
-}
-
-        {/* CONTRATOS */}
 
         <section className="contracts-section">
 
@@ -421,12 +286,16 @@ export default function UserMobileProfile(){
 
             {tabs.map(tab => (
 
-              <button 
+              <button
                 key={tab.id}
                 className={`tab-btn ${
-                  activeTab === tab.id ? 'active' : ''
+                  activeTab === tab.id
+                    ? 'active'
+                    : ''
                 }`}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() =>
+                  setActiveTab(tab.id)
+                }
               >
 
                 {tab.label}
@@ -438,78 +307,231 @@ export default function UserMobileProfile(){
 
           <div className="contracts-list">
 
-            {contratos[activeTab].length > 0 ? (
+            {
+              contratos[activeTab].length > 0 ? (
 
-              contratos[activeTab].map(contrato => (
+                contratos[activeTab].map(
+                  (contrato) => (
 
-                <div
-                  key={contrato.id}
-                  className="contract-card"
-                >
+                    <div
+                      key={contrato._id}
+                      className="contract-card"
+                    >
 
-                  <div className="card-top">
+                      <div className="card-top">
 
-                    <span className="status-label">
+                        <span className="status-label">
 
-                      {contrato.status}
+                          {
+                            contrato.estado?.toUpperCase()
+                          }
 
-                    </span>
+                        </span>
 
-                  </div>
+                      </div>
 
-                  <div className="card-body">
+                      <div className="card-body">
 
-                    <h4 className="contract-title">
+                        <h4 className="contract-title">
 
-                      {contrato.titulo}
+                          {contrato.titulo}
 
-                    </h4>
+                        </h4>
 
-                    <p className="pro-name">
+                        <p className="pro-name">
 
-                      Profesional: {contrato.pro}
+                          {contrato.descripcion}
 
-                    </p>
+                        </p>
 
-                  </div>
+                      </div>
 
-                  <div className="card-footer">
+                      <div className="card-footer">
 
-                    <div className="date-info">
+                        <div className="date-info">
 
-                      <span className="material-icons">
+                          <span className="material-icons">
 
-                        calendar_today
+                            calendar_today
 
-                      </span>
+                          </span>
 
-                      <span>{contrato.fecha}</span>
+                          <span>
+
+                            {
+                              new Date(
+                                contrato.fechaCreacion
+                              ).toLocaleDateString()
+                            }
+
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                      {
+                        activeTab ===
+                          'aceptados' && (
+
+                          <button
+                            className="btn-resenia"
+                            onClick={() => {
+
+                              setContratoSeleccionado(
+                                contrato
+                              );
+
+                              setOpenResenia(true);
+
+                            }}
+                          >
+
+                            Agregar Reseña
+
+                          </button>
+                        )
+                      }
 
                     </div>
+                  )
+                )
 
-                    <span className="material-icons arrow">
+              ) : (
 
-                      chevron_right
+                <div className="empty-state">
 
-                    </span>
-
-                  </div>
+                  No hay contratos {activeTab}.
 
                 </div>
-              ))
-
-            ) : (
-
-              <div className="empty-state">
-
-                No hay contratos {activeTab}.
-
-              </div>
-            )}
+              )
+            }
 
           </div>
 
         </section>
+
+        {
+          openResenia && (
+
+            <div
+              className="edit-modal"
+              onClick={() =>
+                setOpenResenia(false)
+              }
+            >
+
+              <div
+                className="edit-modal-content"
+                onClick={(e) =>
+                  e.stopPropagation()
+                }
+              >
+
+                <h3>Crear Reseña</h3>
+
+                <div className="form-group">
+
+                  <label>Descripción</label>
+
+                  <textarea
+                    className="resenia-textarea"
+                    value={
+                      reseniaData.descripcion
+                    }
+                    onChange={(e) =>
+                      setReseniaData({
+                        ...reseniaData,
+                        descripcion:
+                          e.target.value
+                      })
+                    }
+                  />
+
+                </div>
+
+                <div className="form-group">
+
+                  <label>Fotos</label>
+
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    onChange={
+                      handleFotosResenia
+                    }
+                  />
+
+                </div>
+
+                <div className="form-group">
+
+                  <label>Puntaje</label>
+
+                  <div className="stars-container">
+
+                    {
+                      [1, 2, 3, 4, 5]
+                        .map((star) => (
+
+                          <span
+                            key={star}
+                            className={`material-icons star-rate ${
+                              reseniaData.puntaje
+                                >= star
+                                ? 'active-star'
+                                : ''
+                            }`}
+                            onClick={() =>
+                              setReseniaData({
+                                ...reseniaData,
+                                puntaje: star
+                              })
+                            }
+                          >
+
+                            star
+
+                          </span>
+                        ))
+                    }
+
+                  </div>
+
+                </div>
+
+                <div className="form-buttons">
+
+                  <button
+                    className="btn-save"
+                    onClick={
+                      handleCrearResenia
+                    }
+                  >
+
+                    Guardar Reseña
+
+                  </button>
+
+                  <button
+                    className="btn-cancel"
+                    onClick={() =>
+                      setOpenResenia(false)
+                    }
+                  >
+
+                    Cancelar
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+          )
+        }
 
       </main>
 

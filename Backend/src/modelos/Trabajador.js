@@ -11,12 +11,21 @@ const trabajadorSchema = new Schema({
     oficios: [{
         type: String
     }],
+    fotoPerfil: {
+        data: {
+            type: Buffer,
+            default: null
+        },
+        contentType: {
+            type: String,
+            default: "image/png"
+        }
+    },
     rol: {
         type: String,
         enum: ROL,
         default: "trabajador"
     }
-
 })
 
 

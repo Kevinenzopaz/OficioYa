@@ -15,7 +15,7 @@ router.post(
 );
 
 router.get(
-    '/trabajador/:trabajadorId',
+    '/resenias/:id',
     reseniaController.getReseniasPorTrabajador
 );
 
@@ -23,5 +23,8 @@ router.get(
     '/usuario/:usuarioId',
     reseniaController.getReseniasPorUsuario
 );
-
+router.get(
+    "/tieneResenia/:contratoId",
+    reseniaController.tieneResenia
+);
 module.exports = router;

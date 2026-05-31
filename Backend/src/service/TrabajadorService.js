@@ -88,7 +88,32 @@ const obtenerTrabajadorPorId = async (id) => {
     }
     const trabajadorResponse = trabajador.toObject();
     delete trabajadorResponse.password;
+
+    // Convertir foto a base64 si existe
+    if (trabajadorResponse.fotoPerfil && trabajadorResponse.fotoPerfil.data) {
+        const base64 = trabajadorResponse.fotoPerfil.data.toString('base64');
+        trabajadorResponse.fotoPerfil = `data:${trabajadorResponse.fotoPerfil.contentType};base64,${base64}`;
+    } else {
+        trabajadorResponse.fotoPerfil = null;
+    }
+
     return trabajadorResponse;
+};
+
+const setPhoto = async (id, file) => {
+    const trabajador = await Trabajador.findById(id);
+    if (!trabajador) {
+        throw new Error("Trabajador no encontrado");
+    }
+
+    trabajador.fotoPerfil = {
+        data: file.buffer,
+        contentType: file.mimetype
+    };
+
+    await trabajador.save();
+
+    return { message: 'Foto actualizada correctamente' };
 };
 
 const actualizarTrabajador = async (id, data) => {
@@ -125,7 +150,19 @@ const actualizarTrabajador = async (id, data) => {
 
 const obtenerTrabajadores = async () => {
     const trabajadores = await Trabajador.find().select('-password');
-    return trabajadores;
+    
+    const trabajadoresFormateados = trabajadores.map(trabajador => {
+        const t = trabajador.toObject();
+        if (t.fotoPerfil && t.fotoPerfil.data) {
+            const base64 = t.fotoPerfil.data.toString('base64');
+            t.fotoPerfil = `data:${t.fotoPerfil.contentType};base64,${base64}`;
+        } else {
+            t.fotoPerfil = null;
+        }
+        return t;
+    });
+
+    return trabajadoresFormateados;
 };
 
 module.exports = {
@@ -133,5 +170,6 @@ module.exports = {
     loginTrabajador,
     obtenerTrabajadorPorId,
     actualizarTrabajador,
-    obtenerTrabajadores
+    obtenerTrabajadores,
+    setPhoto
 }

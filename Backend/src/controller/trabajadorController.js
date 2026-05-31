@@ -70,11 +70,29 @@ async function obtenerTrabajadores(req, res) {
     }
 }
 
+async function setPhoto(req, res) {
+    try {
+        const { id } = req.params;
+
+        if (!req.file) {
+            return res.status(400).json({ error: 'No se recibió ninguna imagen' });
+        }
+
+        const result = await trabajadorService.setPhoto(id, req.file);
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+}
+
+
 module.exports = {
     crearTrabajador,
     loginTrabajador,
     getCurrentTrabajador,
     actualizarTrabajador,
     obtenerTrabajador,
-    obtenerTrabajadores
+    obtenerTrabajadores,
+    setPhoto,
+     
 };

@@ -444,3 +444,180 @@
     transform: scale(1);
   }
 }
+.edit-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.edit-modal-content {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.12);
+  animation: modalShow 0.25s ease;
+}
+
+.edit-modal-content h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.resenia-textarea {
+  width: 100%;
+  min-height: 130px;
+  border: 1px solid #dbe2ea;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 15px;
+  outline: none;
+  resize: none;
+  transition: 0.2s;
+  background: #f9fafb;
+  color: #111827;
+}
+
+.resenia-textarea:focus {
+  border-color: #ff6a00;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgba(255, 106, 0, 0.12);
+}
+
+.form-group input[type="file"] {
+  width: 100%;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.stars-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.star-rate {
+  font-size: 38px;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.star-rate:hover {
+  transform: scale(1.08);
+}
+
+.active-star {
+  color: #ffb400;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.btn-save {
+  flex: 1;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #100574,
+    #2e4dc7
+  );
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 24px rgba(5, 27, 101, 0.28);
+}
+
+.btn-cancel {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  background: white;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #f3f4f6;
+}
+
+.btn-resenia {
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+      #100574,
+    #2e4dc7
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-resenia:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 20px rgba(255, 106, 0, 0.25);
+}
+
+@keyframes modalShow {
+
+  from {
+    opacity: 0;
+    transform: translateY(18px)
+      scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+      scale(1);
+  }
+}

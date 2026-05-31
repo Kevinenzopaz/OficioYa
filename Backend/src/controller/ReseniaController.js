@@ -39,12 +39,12 @@ const getReseniasPorTrabajador = async (
 
     try {
 
-        const { trabajadorId } = req.params;
-
+        const { id } = req.params;
+        console.log(id)
         const resenias =
             await reseniaService
                 .obtenerReseniasPorTrabajador(
-                    trabajadorId
+                    id
                 );
 
         res.status(200).json(resenias);
@@ -83,11 +83,33 @@ const getReseniasPorUsuario = async (
 
     }
 };
+const tieneResenia = async (req, res) => {
+
+    try {
+
+        const { contratoId } = req.params;
+
+        const existe =
+            await reseniaService.tieneResenia(
+                contratoId
+            );
+
+        res.json(existe);
+
+    } catch (error) {
+
+        res.status(400).json({
+            error: error.message
+        });
+
+    }
+};
 
 module.exports = {
 
     crearResenia,
     getReseniasPorTrabajador,
-    getReseniasPorUsuario
+    getReseniasPorUsuario,
+    tieneResenia
 
 };

@@ -97,7 +97,7 @@ const obtenerUsuario = async (id) => {
 };
 
 
-const setPhoto = async (id, fotoPerfil) => {
+const setPhoto = async (id, file) => {
 
     const usuario = await Usuario.findById(id);
 
@@ -105,15 +105,48 @@ const setPhoto = async (id, fotoPerfil) => {
         throw new Error("Usuario no encontrado");
     }
 
-    usuario.fotoPerfil = fotoPerfil;
+    usuario.fotoPerfil = {
+        data: file.buffer,
+        contentType: file.mimetype
+    };
 
     await usuario.save();
 
-    return usuario;
+    return { message: 'Foto actualizada correctamente' };
 }
+const actualizarUsuario = async (id, datos) => {
+
+    if (!id) throw new Error('El id es obligatorio');
+
+    const { nombre, apellido, email } = datos;
+
+    if (!nombre || !apellido || !email) {
+        throw new Error("Campos incompletos");
+    }
+
+    if (email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) throw new Error('Formato de email no válido');
+
+        const existente = await Usuario.findOne({ email, _id: { $ne: id } });
+        if (existente) throw new Error('El email ya está en uso');
+    }
+
+    const usuario = await Usuario.findByIdAndUpdate(
+        id,
+        { nombre, apellido, email },
+        { new: true, select: '-password' }
+    ).lean();
+
+    if (!usuario) throw new Error('Usuario no encontrado');
+
+    return usuario;
+};
+
 module.exports = {
     crearUsuario,
     loginUsuario,
     obtenerUsuario,
-    setPhoto
+    setPhoto,
+    actualizarUsuario
 }

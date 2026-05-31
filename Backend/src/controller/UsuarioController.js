@@ -71,9 +71,20 @@ async function setPhoto(req, res) {
 
     }
 }
+async function actualizarUsuario(req, res) {
+    try {
+        const { id } = req.params;
+        const datos = req.body;
+        const usuario = await usuarioService.actualizarUsuario(id, datos);
+        res.status(200).json(usuario);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+}
 module.exports = {
     crearUsuario,
     loginUsuario,
     obtenerUsuario,
-    setPhoto
+    setPhoto,
+    actualizarUsuario
 };

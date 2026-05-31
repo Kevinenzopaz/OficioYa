@@ -34,6 +34,19 @@ const crearResenia = async (data) => {
         );
     }
 
+    const reseniaExistente =
+        await Resenia.findOne({
+            contratoId
+        });
+
+    if (reseniaExistente) {
+
+        throw new Error(
+            "Ya existe una reseña para este contrato"
+        );
+
+    }
+
     const nuevaResenia =
         new Resenia({
 
@@ -49,15 +62,15 @@ const crearResenia = async (data) => {
     console.log(nuevaResenia);
 
     return await nuevaResenia.save();
-};
 
+};
 const obtenerReseniasPorTrabajador = async (
     trabajadorId
 ) => {
 
     const resenias = await Resenia.find({
-        trabajadorId: String(trabajadorId).trim()
-    }).lean();
+    trabajadorId: trabajadorId.trim()
+}).lean();
 
     const reseniasConFotos = resenias.map(
         (resenia) => ({
@@ -108,11 +121,20 @@ const obtenerReseniasPorUsuario = async (
 
     return reseniasConFotos;
 };
+const tieneResenia = async (contratoId) => {
+
+    const resenia = await Resenia.findOne({
+        contratoId
+    });
+
+    return !!resenia;
+};
+
 
 module.exports = {
 
     crearResenia,
     obtenerReseniasPorTrabajador,
-    obtenerReseniasPorUsuario
-
+    obtenerReseniasPorUsuario,
+    tieneResenia
 };
