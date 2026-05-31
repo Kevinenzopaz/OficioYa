@@ -63,7 +63,7 @@
   border-radius: 20px;
   padding: 2rem 1.5rem;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
   margin-bottom: 2rem;
 }
 
@@ -75,11 +75,23 @@
 }
 
 .user-avatar {
-  width: 100%;
-  height: 100%;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid var(--bg-app);
+  cursor: pointer;
+}
+
+.avatar-placeholder-mobile {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 4px solid var(--bg-app);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .verified-badge {
@@ -176,6 +188,21 @@
   background: var(--primary-blue);
 }
 
+.tab-count-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-blue);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
 .contracts-list {
   display: flex;
   flex-direction: column;
@@ -188,6 +215,8 @@
   padding: 1.25rem;
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(45, 93, 161, 0.2);
+  text-decoration: none;
+  display: block;
 }
 
 .card-top {
@@ -207,23 +236,41 @@
 }
 
 .contract-title {
+  margin: 0.25rem 0 0.75rem 0;
   font-size: 1.15rem;
   font-weight: 600;
-  margin: 0 0 0.25rem 0;
 }
 
 .pro-name {
-  opacity: 0.9;
-  font-size: 0.95rem;
-  margin: 0 0 1rem 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+  margin: 0;
 }
 
 .card-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.btn-view-contract {
+  display: inline-block;
+  background: var(--white);
+  color: var(--primary-blue);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-view-contract:hover {
+  background: #f8fafc;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: scale(1.02);
 }
 
 .date-info {
@@ -278,9 +325,10 @@
   color: var(--text-muted);
   font-style: italic;
 }
+
 /* BOTON EDITAR */
 
-.btn-open-edit{
+.btn-open-edit {
   margin-top: 14px;
   display: flex;
   align-items: center;
@@ -298,14 +346,14 @@
   transition: 0.2s;
 }
 
-.btn-open-edit:hover{
+.btn-open-edit:hover {
   transform: scale(1.02);
   background: #1f2937;
 }
 
 /* BOTON GUARDAR */
 
-.btn-save{
+.btn-save {
   width: 100%;
   margin-top: 18px;
   padding: 12px;
@@ -319,13 +367,13 @@
   transition: 0.2s;
 }
 
-.btn-save:hover{
+.btn-save:hover {
   background: #1d4ed8;
 }
 
 /* BOTON CAMBIAR PASSWORD */
 
-.btn-password{
+.btn-password {
   width: 100%;
   margin-top: 12px;
   padding: 12px;
@@ -339,13 +387,13 @@
   transition: 0.2s;
 }
 
-.btn-password:hover{
+.btn-password:hover {
   background: #d97706;
 }
 
 /* BOTON CANCELAR */
 
-.btn-cancel{
+.btn-cancel {
   width: 100%;
   margin-top: 12px;
   padding: 12px;
@@ -359,16 +407,16 @@
   transition: 0.2s;
 }
 
-.btn-cancel:hover{
+.btn-cancel:hover {
   background: #d1d5db;
 }
 
 /* MODAL */
 
-.edit-modal{
+.edit-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.65);
+  background: rgba(0, 0, 0, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -378,7 +426,7 @@
 
 /* CONTENIDO MODAL */
 
-.edit-modal-content{
+.edit-modal-content {
   width: 100%;
   max-width: 400px;
   background: white;
@@ -390,7 +438,7 @@
 
 /* TITULO */
 
-.edit-modal-content h3{
+.edit-modal-content h3 {
   margin: 0 0 20px 0;
   font-size: 22px;
   color: #111827;
@@ -399,27 +447,27 @@
 
 /* FORM */
 
-.edit-form{
+.edit-form {
   display: flex;
   flex-direction: column;
 }
 
 /* INPUTS */
 
-.form-group{
+.form-group {
   display: flex;
   flex-direction: column;
   margin-bottom: 16px;
 }
 
-.form-group label{
+.form-group label {
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
   color: #374151;
 }
 
-.form-group input{
+.form-group input {
   padding: 12px;
   border-radius: 12px;
   border: 1px solid #d1d5db;
@@ -427,197 +475,20 @@
   font-size: 15px;
 }
 
-.form-group input:focus{
+.form-group input:focus {
   border-color: #2563eb;
 }
 
 /* ANIMACION */
 
-@keyframes modalFade{
-  from{
+@keyframes modalFade {
+  from {
     opacity: 0;
     transform: scale(0.95);
   }
 
-  to{
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-.edit-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(4px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
-  padding: 20px;
-}
-
-.edit-modal-content {
-  width: 100%;
-  max-width: 430px;
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 28px;
-  box-shadow:
-    0 10px 40px rgba(0, 0, 0, 0.12);
-  animation: modalShow 0.25s ease;
-}
-
-.edit-modal-content h3 {
-  font-size: 24px;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 24px;
-}
-
-.form-group {
-  margin-bottom: 22px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #374151;
-}
-
-.resenia-textarea {
-  width: 100%;
-  min-height: 130px;
-  border: 1px solid #dbe2ea;
-  border-radius: 16px;
-  padding: 16px;
-  font-size: 15px;
-  outline: none;
-  resize: none;
-  transition: 0.2s;
-  background: #f9fafb;
-  color: #111827;
-}
-
-.resenia-textarea:focus {
-  border-color: #ff6a00;
-  background: #fff;
-  box-shadow:
-    0 0 0 4px rgba(255, 106, 0, 0.12);
-}
-
-.form-group input[type="file"] {
-  width: 100%;
-  border: 1px dashed #cbd5e1;
-  border-radius: 16px;
-  padding: 18px;
-  background: #f8fafc;
-  cursor: pointer;
-}
-
-.stars-container {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.star-rate {
-  font-size: 38px;
-  color: #d1d5db;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.star-rate:hover {
-  transform: scale(1.08);
-}
-
-.active-star {
-  color: #ffb400;
-}
-
-.form-buttons {
-  display: flex;
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.btn-save {
-  flex: 1;
-  border: none;
-  border-radius: 16px;
-  background: linear-gradient(
-    135deg,
-    #100574,
-    #2e4dc7
-  );
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 15px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.btn-save:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 10px 24px rgba(5, 27, 101, 0.28);
-}
-
-.btn-cancel {
-  flex: 1;
-  border: 1px solid #d1d5db;
-  border-radius: 16px;
-  background: white;
-  color: #374151;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 15px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.btn-cancel:hover {
-  background: #f3f4f6;
-}
-
-.btn-resenia {
-  width: 100%;
-  margin-top: 16px;
-  border: none;
-  border-radius: 16px;
-  background: linear-gradient(
-    135deg,
-      #100574,
-    #2e4dc7
-  );
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 14px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.btn-resenia:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 8px 20px rgba(255, 106, 0, 0.25);
-}
-
-@keyframes modalShow {
-
-  from {
-    opacity: 0;
-    transform: translateY(18px)
-      scale(0.96);
-  }
-
   to {
     opacity: 1;
-    transform: translateY(0)
-      scale(1);
+    transform: scale(1);
   }
 }

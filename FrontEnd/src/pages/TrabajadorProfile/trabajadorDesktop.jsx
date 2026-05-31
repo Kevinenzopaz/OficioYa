@@ -3,7 +3,7 @@ import './trabajadorDesktok.css';
 import '../PerfilPublico/PerfilPublico.css';
 import obtenerOficios from '../../Services/oficioService.js';
 import { crearServicio } from '../../Services/servicioService.js';
-import { obtenerTrabajadorActual, actualizarTrabajador } from '../../Services/trabajadorService.js';
+import { obtenerTrabajadorActual, actualizarTrabajador, setPhoto } from '../../Services/trabajadorService.js';
 import { toast } from 'react-toastify';
 import { Link } from 'react-router-dom';
 
@@ -32,6 +32,21 @@ export default function TrabajadorDesktop() {
     oficios: []
   });
   const [trabajadorId, setTrabajadorId] = useState(null);
+  const [fotoPerfil, setFotoPerfil] = useState(null);
+
+  const handlePhoto = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      await setPhoto(file, trabajadorId);
+      const reader = new FileReader();
+      reader.onload = (ev) => setFotoPerfil(ev.target.result);
+      reader.readAsDataURL(file);
+      toast.success('Foto actualizada correctamente');
+    } catch (error) {
+      toast.error(error.message || 'Error al actualizar foto');
+    }
+  };
 
   const toggleModal = () => {
     setShowModal(!showModal);
@@ -81,7 +96,7 @@ export default function TrabajadorDesktop() {
       return;
     }
 
-  
+
 
     try {
       await actualizarTrabajador(trabajadorId, editFormData);
@@ -116,6 +131,7 @@ export default function TrabajadorDesktop() {
         });
         setTrabajadorId(data._id);
         setOficiosTrabajador(data.oficios || []);
+        if (data.fotoPerfil) setFotoPerfil(data.fotoPerfil);
       } catch (error) {
         console.error(error);
         toast.error("Error al cargar los datos del trabajador");
@@ -194,11 +210,46 @@ export default function TrabajadorDesktop() {
           </div>
 
           <div className="header-card-white-content">
-            <div className="public-profile-avatar">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
+            <div
+              className="public-profile-avatar"
+            >
+              {fotoPerfil ? (
+                <img
+                  src={fotoPerfil}
+                  alt="Foto de perfil"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
+                />
+              ) : (
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none"
+                  stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              )}
+              <label
+                htmlFor="upload-photo-trabajador"
+                style={{
+                  position: 'absolute', bottom: '0', right: '0',
+                  background: '#2563eb', color: 'white',
+                  borderRadius: '50%', padding: '6px',
+                  cursor: 'pointer', display: 'flex', alignItems: 'center',
+                  justifyContent: 'center', border: '3px solid white',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                }}
+                title="Cambiar foto"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </label>
+              <input
+                id="upload-photo-trabajador"
+                type="file"
+                accept="image/*"
+                style={{ display: 'none' }}
+                onChange={handlePhoto}
+              />
             </div>
 
             <div className="public-profile-info-text">

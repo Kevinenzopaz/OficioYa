@@ -283,4 +283,145 @@
     .contrato-sidebar-right { width: 100%; }
     .contrato-contact-grid { grid-template-columns: 1fr; }
   }
-  
+  .btn-add-review {
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    #100574,
+    #2e4dc7
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-add-review:hover {
+  transform: translateY(-2px);
+}
+
+.review-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.review-modal {
+  width: 90%;
+  max-width: 520px;
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  animation: reviewModalShow .2s ease;
+}
+
+.review-modal h3 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.review-form-group {
+  margin-bottom: 20px;
+}
+
+.review-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.review-textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: none;
+  border: 1px solid #dbe2ea;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.review-textarea:focus {
+  border-color: #2e4dc7;
+}
+
+.review-stars {
+  display: flex;
+  gap: 10px;
+}
+
+.review-star {
+  font-size: 38px;
+  color: #d1d5db;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.review-star.active {
+  color: #fbbf24;
+}
+
+.review-star:hover {
+  transform: scale(1.08);
+}
+
+.review-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.review-save-btn {
+  flex: 1;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(
+    135deg,
+    #100574,
+    #2e4dc7
+  );
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-cancel-btn {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  padding: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.review-cancel-btn:hover {
+  background: #f3f4f6;
+}
+
+@keyframes reviewModalShow {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}

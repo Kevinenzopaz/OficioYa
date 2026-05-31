@@ -90,3 +90,26 @@ export const setPhoto = async (imagen) => {
 
     return data;
 }
+export const actualizarUsuario = async (datosActualizados) => {
+
+    const token = localStorage.getItem("token");
+
+    const id = localStorage.getItem("id");
+
+    const response = await fetch(`${API_URL}/actualizar/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(datosActualizados)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Error al actualizar usuario');
+    }
+
+    return data;
+}

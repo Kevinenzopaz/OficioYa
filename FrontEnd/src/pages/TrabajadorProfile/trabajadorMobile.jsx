@@ -6,7 +6,8 @@ import obtenerOficios from '../../Services/oficioService.js';
 import { crearServicio } from '../../Services/servicioService.js';
 import {
   obtenerTrabajadorActual,
-  actualizarTrabajador
+  actualizarTrabajador,
+  setPhoto
 } from '../../Services/trabajadorService.js';
 
 import { toast } from 'react-toastify';
@@ -47,8 +48,21 @@ export default function TrabajadorMobile() {
   });
 
   const [trabajadorId, setTrabajadorId] = useState(null);
+  const [fotoPerfil, setFotoPerfil] = useState(null);
 
-  const [activeTab, setActiveTab] = useState('servicios');
+  const handlePhoto = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      await setPhoto(file, trabajadorId);
+      const reader = new FileReader();
+      reader.onload = (ev) => setFotoPerfil(ev.target.result);
+      reader.readAsDataURL(file);
+      toast.success('Foto actualizada correctamente');
+    } catch (error) {
+      toast.error(error.message || 'Error al actualizar foto');
+    }
+  };
 
   const toggleModal = () => {
     setShowModal(!showModal);
@@ -227,6 +241,8 @@ export default function TrabajadorMobile() {
 
         setOficiosTrabajador(data.oficios || []);
 
+        if (data.fotoPerfil) setFotoPerfil(data.fotoPerfil);
+
       } catch (error) {
 
         console.error(error);
@@ -292,12 +308,45 @@ export default function TrabajadorMobile() {
 
 
         <div className="avatar-wrapper">
-          <div className="avatar-placeholder">
-            <svg width="48" height="98" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
+          {fotoPerfil ? (
+            <img
+              src={fotoPerfil}
+              alt="Foto de perfil"
+              className="user-avatar"
+              style={{ width: '100px', height: '100px', objectFit: 'cover', borderRadius: '50%' }}
+            />
+          ) : (
+            <div className="avatar-placeholder">
+              <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+          )}
+          <label
+            htmlFor="upload-photo-trabajador-mobile"
+            style={{
+              position: 'absolute', bottom: '0', right: '0',
+              background: '#2563eb', color: 'white',
+              borderRadius: '50%', padding: '6px',
+              cursor: 'pointer', display: 'flex', alignItems: 'center',
+              justifyContent: 'center', border: '3px solid white',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+            }}
+            title="Cambiar foto"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
             </svg>
-          </div>
+          </label>
+          <input
+            id="upload-photo-trabajador-mobile"
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={handlePhoto}
+          />
         </div>
 
         <div className="public-profile-info-text">
@@ -321,45 +370,45 @@ export default function TrabajadorMobile() {
 
       <section className="content-area">
 
-          <div className="services-list">
+        <div className="services-list">
 
-            <button
-              className="btn-add-service"
-              onClick={toggleModal}
-            >
-              Publicar Nuevo Servicio
-            </button>
+          <button
+            className="btn-add-service"
+            onClick={toggleModal}
+          >
+            Publicar Nuevo Servicio
+          </button>
 
-            <div className="public-services-grid">
-              {trabajadorInfo.oficios && trabajadorInfo.oficios.length > 0 ? (
-                trabajadorInfo.oficios.map((ofi, i) => {
-                  const img = getOficioImg(ofi);
-                  return (
-                    <Link
-                      key={i}
-                      to={`/trabajador/${trabajadorId}/servicios/${ofi}`}
-                      className="public-service-card"
-                      style={img ? {
-                        backgroundImage: `linear-gradient(135deg, rgba(10, 37, 80, 0.85) 0%, rgba(20, 80, 160, 0.6) 100%), url("${img}")`,
-                        textDecoration: 'none'
-                      } : { textDecoration: 'none' }}
-                    >
-                      <div className="public-service-card-content">
-                        <h4 className="public-service-title">
-                          {ofi.charAt(0).toUpperCase() + ofi.slice(1)}
-                        </h4>
-                        <div className="service-arrow">
-                          <small style={{ fontWeight: 'bold' }}>Ver servicios activos <span>→</span></small>
-                        </div>
+          <div className="public-services-grid">
+            {trabajadorInfo.oficios && trabajadorInfo.oficios.length > 0 ? (
+              trabajadorInfo.oficios.map((ofi, i) => {
+                const img = getOficioImg(ofi);
+                return (
+                  <Link
+                    key={i}
+                    to={`/trabajador/${trabajadorId}/servicios/${ofi}`}
+                    className="public-service-card"
+                    style={img ? {
+                      backgroundImage: `linear-gradient(135deg, rgba(10, 37, 80, 0.85) 0%, rgba(20, 80, 160, 0.6) 100%), url("${img}")`,
+                      textDecoration: 'none'
+                    } : { textDecoration: 'none' }}
+                  >
+                    <div className="public-service-card-content">
+                      <h4 className="public-service-title">
+                        {ofi.charAt(0).toUpperCase() + ofi.slice(1)}
+                      </h4>
+                      <div className="service-arrow">
+                        <small style={{ fontWeight: 'bold' }}>Ver servicios activos <span>→</span></small>
                       </div>
-                    </Link>
-                  );
-                })
-              ) : (
-                <p style={{ color: '#64748b' }}>Aún no tienes oficios activos.</p>
-              )}
-            </div>
+                    </div>
+                  </Link>
+                );
+              })
+            ) : (
+              <p style={{ color: '#64748b' }}>Aún no tienes oficios activos.</p>
+            )}
           </div>
+        </div>
 
       </section>
 
