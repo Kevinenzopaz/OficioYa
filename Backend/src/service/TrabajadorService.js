@@ -1,8 +1,34 @@
 const Trabajador = require('../modelos/Trabajador')
 const Oficio = require('../modelos/Oficio')
 const jwt = require('jsonwebtoken');
+const { domainToASCII, domainToUnicode } = require('node:url');
 
 const SECRET_KEY = 'clave_secreta_para_jwt'; // despues cambiar por variable de entorno
+
+const cleanEmail = (email) => {
+    if (typeof email !== 'string') {
+        return '';
+    }
+
+    return email.trim().toLowerCase();
+};
+
+const getEmailVariants = (email) => {
+    const cleanedEmail = cleanEmail(email);
+    const [localPart, domain, ...rest] = cleanedEmail.split('@');
+
+    if (!localPart || !domain || rest.length > 0) {
+        return [cleanedEmail];
+    }
+
+    const asciiDomain = domainToASCII(domain) || domain;
+    const unicodeDomain = domainToUnicode(domain) || domain;
+
+    return Array.from(new Set([
+        `${localPart}@${unicodeDomain}`,
+        `${localPart}@${asciiDomain}`,
+    ]));
+};
 
 const buscarOficios = async () => {
     const oficios = await Oficio.find();
@@ -12,13 +38,14 @@ const buscarOficios = async () => {
 const crearTrabajador = async (data) => {
 
     const { nombre, apellido, email, password, oficio } = data;
+    const emailLimpio = cleanEmail(email);
 
-    if (!nombre || !apellido || !email || !password || !oficio) {
+    if (!nombre || !apellido || !emailLimpio || !password || !oficio) {
         throw new Error("Todos los campos son obligatorios");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(emailLimpio)) {
         throw new Error("El formato del email no es válido");
     }
 
@@ -28,12 +55,13 @@ const crearTrabajador = async (data) => {
     }
 
     // Validar si el mail ya existe
-    const existeEmail = await Trabajador.findOne({ email });
+    const emailVariantes = getEmailVariants(emailLimpio);
+    const existeEmail = await Trabajador.findOne({ email: { $in: emailVariantes } });
     if (existeEmail) {
         throw new Error("El email ya se encuentra registrado");
     }
 
-    const trabajadorData = { ...data, oficios: [oficio] };
+    const trabajadorData = { ...data, email: emailLimpio, oficios: [oficio] };
     delete trabajadorData.oficio;
     const trabajador = new Trabajador(trabajadorData);
     const trabajadorGuardado = await trabajador.save();
@@ -46,17 +74,19 @@ const crearTrabajador = async (data) => {
 
 const loginTrabajador = async (data) => {
     const { email, password } = data;
+    const emailLimpio = cleanEmail(email);
 
-    if (!email || !password) {
+    if (!emailLimpio || !password) {
         throw new Error("Todos los campos son obligatorios");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(emailLimpio)) {
         throw new Error("El formato del email no es válido");
     }
 
-    const trabajador = await Trabajador.findOne({ email });
+    const emailVariantes = getEmailVariants(emailLimpio);
+    const trabajador = await Trabajador.findOne({ email: { $in: emailVariantes } });
     if (!trabajador || password !== trabajador.password) {
         throw new Error("Email o contraseña incorrectos");
     }
@@ -118,13 +148,14 @@ const setPhoto = async (id, file) => {
 
 const actualizarTrabajador = async (id, data) => {
     const { nombre, apellido, email, oficios } = data;
+    const emailLimpio = cleanEmail(email);
 
-    if (!nombre || !apellido || !email || !oficios || !Array.isArray(oficios) || oficios.length === 0) {
+    if (!nombre || !apellido || !emailLimpio || !oficios || !Array.isArray(oficios) || oficios.length === 0) {
         throw new Error("Todos los campos son obligatorios y debe seleccionar al menos un oficio");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(emailLimpio)) {
         throw new Error("El formato del email no es válido");
     }
 
@@ -133,12 +164,14 @@ const actualizarTrabajador = async (id, data) => {
         throw new Error("Uno o más oficios no son válidos");
     }
 
-    const existente = await Trabajador.findOne({ email, _id: { $ne: id } });
+    const emailVariantes = getEmailVariants(emailLimpio);
+    const existente = await Trabajador.findOne({ email: { $in: emailVariantes }, _id: { $ne: id } });
     if (existente) {
         throw new Error("El email ya se encuentra registrado por otro usuario");
     }
 
-    const trabajadorActualizado = await Trabajador.findByIdAndUpdate(id, data, { new: true });
+    const datosActualizados = { ...data, email: emailLimpio };
+    const trabajadorActualizado = await Trabajador.findByIdAndUpdate(id, datosActualizados, { new: true });
     if (!trabajadorActualizado) {
         throw new Error("Trabajador no encontrado");
     }

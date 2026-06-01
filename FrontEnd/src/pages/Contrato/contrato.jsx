@@ -439,7 +439,7 @@ const Contrato = () => {
                       style={{ opacity: 0.6, cursor: 'not-allowed' }}
                       title="Ya enviaste tu calificación"
                     >
-                      Calificado
+                      Calificar
                     </button>
 
                   ) : (
