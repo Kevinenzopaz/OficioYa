@@ -2,12 +2,12 @@ import React, { useEffect, useState, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import apiFetch from '../../Services/apiClient';
-import { crearResenia,tieneResenia } from '../../Services/reseniaService';
+import { crearResenia, tieneResenia } from '../../Services/reseniaService';
 import { UserContext } from '../../context/trabajadorContext';
 import './contrato.css';
 
 const Contrato = () => {
- const [yaTieneResenia,setYaTieneResenia] = useState(false);
+  const [yaTieneResenia, setYaTieneResenia] = useState(false);
   const { id } = useParams();
 
   const navigate = useNavigate();
@@ -25,6 +25,13 @@ const Contrato = () => {
     puntaje: 1,
     fotos: []
   });
+  const [errorResenia, setErrorResenia] = useState(false);
+
+  const handleCancelResenia = () => {
+    setOpenResenia(false);
+    setReseniaData({ descripcion: '', puntaje: 1, fotos: [] });
+    setErrorResenia(false);
+  };
 
   const { contextData } = useContext(UserContext);
 
@@ -35,33 +42,33 @@ const Contrato = () => {
 
     const cargarContrato = async () => {
 
-  try {
+      try {
 
-    setLoading(true);
+        setLoading(true);
 
-    const data =
-      await apiFetch(`/contrato/${id}`);
+        const data =
+          await apiFetch(`/contrato/${id}`);
 
-    setContrato(data);
+        setContrato(data);
 
-    const existe =
-      await tieneResenia(id);
+        const existe =
+          await tieneResenia(id);
 
-    setYaTieneResenia(existe);
+        setYaTieneResenia(existe);
 
-  } catch (err) {
+      } catch (err) {
 
-    toast.error(
-      'No se pudo cargar el contrato'
-    );
+        toast.error(
+          'No se pudo cargar el contrato'
+        );
 
-  } finally {
+      } finally {
 
-    setLoading(false);
+        setLoading(false);
 
-  }
+      }
 
-};
+    };
 
     if (id) cargarContrato();
 
@@ -107,16 +114,33 @@ const Contrato = () => {
 
   };
 
-  const handleFotosResenia = (e) => {
+  // const handleFotosResenia = (e) => {
 
-    setReseniaData({
-      ...reseniaData,
-      fotos: Array.from(e.target.files)
-    });
+  //   setReseniaData({
+  //     ...reseniaData,
+  //     fotos: Array.from(e.target.files)
+  //   });
 
-  };
+  // };
 
   const handleCrearResenia = async () => {
+
+    const desc = reseniaData.descripcion.trim();
+
+    if (!desc) {
+      setErrorResenia(true);
+      setReseniaData(prev => ({ ...prev, descripcion: '' }));
+      toast.warning('Campos incompletos');
+      return;
+    }
+
+    const tieneLetras = /[a-zA-ZáéíóúÁÉÍÓÚñÑ]/.test(desc);
+    if (!tieneLetras) {
+      setErrorResenia(true);
+      setReseniaData(prev => ({ ...prev, descripcion: '' }));
+      toast.warning('La reseña debe contener texto válido');
+      return;
+    }
 
     try {
 
@@ -143,7 +167,7 @@ const Contrato = () => {
       });
 
       toast.success(
-        'Reseña creada correctamente'
+        'Calificación enviada correctamente'
       );
 
       setOpenResenia(false);
@@ -160,7 +184,7 @@ const Contrato = () => {
       console.error(error);
 
       toast.error(
-        'Error al crear la reseña'
+        'Error al enviar la calificación'
       );
 
     }
@@ -277,7 +301,7 @@ const Contrato = () => {
 
             {
               contrato.fotos &&
-              contrato.fotos.length > 0 ? (
+                contrato.fotos.length > 0 ? (
 
                 <div className="gallery-grid">
 
@@ -405,31 +429,34 @@ const Contrato = () => {
               </p>
 
               {
-  contrato.estado === 'aceptado' && (
+                contrato.estado === 'aceptado' && (
 
-    yaTieneResenia ? (
+                  yaTieneResenia ? (
 
-      <p
-        className="review-already-created"
-      >
-        Ya realizaste una reseña para este contrato
-      </p>
+                    <button
+                      className="btn-add-review"
+                      disabled
+                      style={{ opacity: 0.6, cursor: 'not-allowed' }}
+                      title="Ya enviaste tu calificación"
+                    >
+                      Calificado
+                    </button>
 
-    ) : (
+                  ) : (
 
-      <button
-        className="btn-add-review"
-        onClick={() =>
-          setOpenResenia(true)
-        }
-      >
-        Agregar Reseña
-      </button>
+                    <button
+                      className="btn-add-review"
+                      onClick={() =>
+                        setOpenResenia(true)
+                      }
+                    >
+                      Calificar
+                    </button>
 
-    )
+                  )
 
-  )
-}
+                )
+              }
 
             </div>
 
@@ -469,9 +496,7 @@ const Contrato = () => {
 
           <div
             className="review-modal-overlay"
-            onClick={() =>
-              setOpenResenia(false)
-            }
+            onClick={handleCancelResenia}
           >
 
             <div
@@ -481,7 +506,7 @@ const Contrato = () => {
               }
             >
 
-              <h3>Crear Reseña</h3>
+              <h3>Calificar Trabajador</h3>
 
               <div className="review-form-group">
 
@@ -491,21 +516,23 @@ const Contrato = () => {
 
                 <textarea
                   className="review-textarea"
+                  style={errorResenia ? { border: '2px solid red', outline: 'none' } : {}}
                   value={
                     reseniaData.descripcion
                   }
-                  onChange={(e) =>
+                  onChange={(e) => {
                     setReseniaData({
                       ...reseniaData,
                       descripcion:
                         e.target.value
-                    })
-                  }
+                    });
+                    if (errorResenia) setErrorResenia(false);
+                  }}
                 />
 
               </div>
 
-              <div className="review-form-group">
+              {/* <div className="review-form-group">
 
                 <label>Fotos</label>
 
@@ -518,7 +545,7 @@ const Contrato = () => {
                   }
                 />
 
-              </div>
+              </div> */}
 
               <div className="review-form-group">
 
@@ -531,12 +558,11 @@ const Contrato = () => {
 
                       <span
                         key={star}
-                        className={`material-icons review-star ${
-                          reseniaData.puntaje >=
+                        className={`material-icons review-star ${reseniaData.puntaje >=
                           star
-                            ? 'active'
-                            : ''
-                        }`}
+                          ? 'active'
+                          : ''
+                          }`}
                         onClick={() =>
                           setReseniaData({
                             ...reseniaData,
@@ -562,14 +588,12 @@ const Contrato = () => {
                     handleCrearResenia
                   }
                 >
-                  Guardar Reseña
+                  Enviar
                 </button>
 
                 <button
                   className="review-cancel-btn"
-                  onClick={() =>
-                    setOpenResenia(false)
-                  }
+                  onClick={handleCancelResenia}
                 >
                   Cancelar
                 </button>

@@ -53,12 +53,14 @@ async function setPhoto(req, res) {
 
         const { id } = req.params;
 
-        const {fotoPerfil} = req.params;
+        if (!req.file) {
+            return res.status(400).json({ error: 'No se recibió ninguna imagen' });
+        }
 
         const usuarioActualizado =
             await usuarioService.setPhoto(
                 id,
-                fotoPerfil
+                req.file
             );
 
         res.status(200).json(usuarioActualizado);

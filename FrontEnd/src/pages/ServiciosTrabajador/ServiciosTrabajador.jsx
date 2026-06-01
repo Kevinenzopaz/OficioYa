@@ -1,7 +1,6 @@
 import { useState, useEffect, useContext, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { obtenerServiciosPorTrabajador, agregarImagenServicio, eliminarImagenServicio } from "../../Services/servicioService";
-import {obtenerReseniasPorTrabajador} from "../../Services/reseniaService"
 import { UserContext } from "../../context/trabajadorContext";
 import "./ServiciosTrabajador.css";
 
@@ -20,7 +19,6 @@ export default function ServiciosTrabajador() {
     const [lightboxImg, setLightboxImg] = useState(null);
     const fileInputRef = useRef(null);
     const esElDueño = contextData?.id === id;
-    const [resenias,setResenias] = useState([]);
 
     useEffect(() => {
         const cargarServicios = async () => {
@@ -35,29 +33,7 @@ export default function ServiciosTrabajador() {
         };
         cargarServicios();
     }, [id, oficio]);
-   useEffect(() => {
 
-  const cargarResenias = async () => {
-
-    try {
-
-      const data =
-        await obtenerReseniasPorTrabajador(
-          id
-        );
-        console.log(data)
-      setResenias(data);
-
-    } catch (error) {
-
-      console.error(error);
-
-    }
-  };
-
-  cargarResenias();
-
-}, [id]);
     const abrirModalAgregar = (e, servicioId) => {
         e.stopPropagation();
         setModalAgregarId(servicioId);
@@ -249,157 +225,6 @@ export default function ServiciosTrabajador() {
                     </div>
                 </div>
             )}
-            {/* RESEÑAS */}
-<section className="resenias-section">
-
-    <div className="resenias-header">
-
-        <h2>Reseñas de Clientes</h2>
-
-        <div className="resenias-promedio">
-
-            ⭐ {
-                resenias.length > 0
-                    ? (
-                        resenias.reduce(
-                            (acc, r) => acc + r.puntaje,
-                            0
-                        ) / resenias.length
-                    ).toFixed(1)
-                    : "0.0"
-            } / 5.0
-
-        </div>
-
-    </div>
-
-    {
-        resenias.length > 0 ? (
-
-            <div className="resenias-list">
-
-                {
-                    resenias.map((resenia) => (
-
-                        <div
-                            key={resenia._id}
-                            className="resenia-card"
-                        >
-
-                            <div className="resenia-top">
-
-                                <div className="resenia-avatar">
-
-                                    {
-                                        resenia.usuarioNombre
-                                            ? resenia.usuarioNombre
-                                                .charAt(0)
-                                                .toUpperCase()
-                                            : "U"
-                                    }
-
-                                </div>
-
-                                <div className="resenia-info">
-
-                                    <h4>
-
-                                        {
-                                            resenia.usuarioNombre ||
-                                            "Cliente"
-                                        }
-
-                                    </h4>
-
-                                    <div className="resenia-stars">
-
-                                        {
-                                            [...Array(
-                                                resenia.puntaje
-                                            )].map((_, i) => (
-                                                <span
-                                                    key={i}
-                                                >
-                                                    ★
-                                                </span>
-                                            ))
-                                        }
-
-                                    </div>
-
-                                </div>
-
-                                <span className="resenia-fecha">
-
-                                    {
-                                        new Date(
-                                            resenia.fechaCreacion
-                                        ).toLocaleDateString()
-                                    }
-
-                                </span>
-
-                            </div>
-
-                            <p className="resenia-descripcion">
-
-                                "{resenia.descripcion}"
-
-                            </p>
-
-                            {
-                                resenia.fotos &&
-                                resenia.fotos.length > 0 && (
-
-                                    <div className="resenia-fotos">
-
-                                        {
-                                            resenia.fotos.map(
-                                                (
-                                                    foto,
-                                                    index
-                                                ) => (
-
-                                                    <img
-                                                        key={index}
-                                                        src={foto.data}
-                                                        alt=""
-                                                        className="resenia-foto"
-                                                        onClick={() =>
-                                                            setLightboxImg(
-                                                                foto.data
-                                                            )
-                                                        }
-                                                    />
-
-                                                )
-                                            )
-                                        }
-
-                                    </div>
-
-                                )
-                            }
-
-                        </div>
-
-                    ))
-                }
-
-            </div>
-
-        ) : (
-
-            <div className="resenias-vacias">
-
-                Este trabajador todavía no tiene reseñas.
-
-            </div>
-
-        )
-    }
-
-</section>
         </div>
 
     );

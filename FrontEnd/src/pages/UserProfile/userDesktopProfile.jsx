@@ -255,8 +255,8 @@ export default function UserDesktopProfile() {
 
         {/* ── MODAL EDITAR PERFIL ──────────────────────────────────────────── */}
         {showEditModal && (
-          <div className="modal-overlay" onClick={() => setShowEditModal(false)}>
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-overlay">
+            <div className="modal-content">
               <h2>Editar Perfil</h2>
 
               <form className="service-form" onSubmit={handleEditSubmit} noValidate>

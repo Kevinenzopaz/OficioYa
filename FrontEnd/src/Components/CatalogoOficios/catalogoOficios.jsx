@@ -17,6 +17,22 @@ export default function CatalogoOficios({ searchTerm = "" }) {
     const [error, setError] = useState(null);
     const [showAll, setShowAll] = useState(false);
 
+    const [itemsLimit, setItemsLimit] = useState(() => {
+        if (window.innerWidth > 1050) return 8;
+        if (window.innerWidth > 815) return 6;
+        return 4;
+    });
+
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth > 1050) setItemsLimit(8);
+            else if (window.innerWidth > 815) setItemsLimit(6);
+            else setItemsLimit(4);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
     useEffect(() => {
         const cargarOficios = async () => {
             try {
@@ -50,7 +66,7 @@ export default function CatalogoOficios({ searchTerm = "" }) {
         ? oficios.filter(o => o.titulo.toLowerCase().includes(searchTerm.toLowerCase()))
         : oficios;
 
-    const oficiosToShow = showAll ? filteredOficios : filteredOficios.slice(0, 4);
+    const oficiosToShow = showAll ? filteredOficios : filteredOficios.slice(0, itemsLimit);
 
     return (
         <div className="catalogo-wrapper">
@@ -85,14 +101,14 @@ export default function CatalogoOficios({ searchTerm = "" }) {
                 )}
             </div>
 
-            {!showAll && filteredOficios.length > 4 && (
+            {!showAll && filteredOficios.length > itemsLimit && (
                 <div className="view-all-container">
                     <button className="view-all-btn" onClick={() => setShowAll(true)}>
                         Ver todos los oficios <span>→</span>
                     </button>
                 </div>
             )}
-            {showAll && filteredOficios.length > 4 && (
+            {showAll && filteredOficios.length > itemsLimit && (
                 <div className="view-all-container">
                     <button className="view-all-btn" onClick={() => setShowAll(false)}>
                         Ver menos oficios<span style={{ transform: 'none' }}>↑</span>

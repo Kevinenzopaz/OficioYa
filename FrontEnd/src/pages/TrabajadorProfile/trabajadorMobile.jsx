@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './trabajadorMobile.css';
 import '../PerfilPublico/PerfilPublico.css';
+import { obtenerReseniasPorTrabajador } from '../../Services/reseniaService.js';
 
 import obtenerOficios from '../../Services/oficioService.js';
 import { crearServicio } from '../../Services/servicioService.js';
@@ -26,6 +27,19 @@ export default function TrabajadorMobile() {
 
   const [oficios, setOficios] = useState([]);
   const [oficiosTrabajador, setOficiosTrabajador] = useState([]);
+  const [mostrarTodosOficios, setMostrarTodosOficios] = useState(false);
+  const [resenias, setResenias] = useState([]);
+  const [mostrarTodasResenias, setMostrarTodasResenias] = useState(false);
+  const [reseniasExpandidas, setReseniasExpandidas] = useState({});
+  const [lightboxImg, setLightboxImg] = useState(null);
+
+  const [itemsLimit, setItemsLimit] = useState(window.innerWidth > 950 ? 6 : 4);
+
+  useEffect(() => {
+    const handleResize = () => setItemsLimit(window.innerWidth > 950 ? 6 : 4);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const [formData, setFormData] = useState({
     titulo: '',
@@ -242,6 +256,13 @@ export default function TrabajadorMobile() {
         setOficiosTrabajador(data.oficios || []);
 
         if (data.fotoPerfil) setFotoPerfil(data.fotoPerfil);
+        
+        try {
+          const dataResenias = await obtenerReseniasPorTrabajador(data._id);
+          setResenias(dataResenias);
+        } catch (error) {
+          console.error("Error al cargar reseñas:", error);
+        }
 
       } catch (error) {
 
@@ -279,6 +300,15 @@ export default function TrabajadorMobile() {
   const getOficioImg = (titulo) => {
     const found = oficios.find(o => o.titulo.toLowerCase() === titulo.toLowerCase());
     return found?.imagenUrl || '';
+  };
+
+  const reseniasOrdenadas = [...resenias].sort((a, b) => new Date(b.fechaCreacion) - new Date(a.fechaCreacion));
+  const reseniasAMostrar = mostrarTodasResenias ? reseniasOrdenadas : reseniasOrdenadas.slice(0, 4);
+
+  const oficiosAMostrar = mostrarTodosOficios ? trabajadorInfo.oficios : (trabajadorInfo.oficios || []).slice(0, itemsLimit);
+
+  const toggleResenia = (id) => {
+    setReseniasExpandidas(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -381,7 +411,7 @@ export default function TrabajadorMobile() {
 
           <div className="public-services-grid">
             {trabajadorInfo.oficios && trabajadorInfo.oficios.length > 0 ? (
-              trabajadorInfo.oficios.map((ofi, i) => {
+              oficiosAMostrar.map((ofi, i) => {
                 const img = getOficioImg(ofi);
                 return (
                   <Link
@@ -408,6 +438,98 @@ export default function TrabajadorMobile() {
               <p style={{ color: '#64748b' }}>Aún no tienes oficios activos.</p>
             )}
           </div>
+
+          {(trabajadorInfo.oficios || []).length > itemsLimit && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1.5rem' }}>
+              <button 
+                onClick={() => setMostrarTodosOficios(!mostrarTodosOficios)}
+                className="public-profile-action-btn"
+                style={{ background: '#ffffff', color: '#1e293b', border: '1px solid #cbd5e1', padding: '0.6rem 1.5rem', fontWeight: '600' }}
+              >
+                {mostrarTodosOficios ? 'Ver menos' : 'Ver todos los oficios'}
+              </button>
+            </div>
+          )}
+
+        </div>
+
+        <div className="perfil-publico-resenias-section" style={{ marginTop: '2rem' }}>
+          <div className="resenias-header-premium">
+            <h3 className="services-title" style={{ margin: 0 }}>Mis Reseñas</h3>
+            <div className="resenias-badge-promedio">
+              <span className="star-icon">⭐</span>
+              <span className="promedio-number">
+                {resenias.length > 0 ? (resenias.reduce((acc, r) => acc + r.puntaje, 0) / resenias.length).toFixed(1) : "0.0"}
+              </span>
+              <span className="promedio-total">/ 5.0</span>
+            </div>
+          </div>
+
+          {resenias.length > 0 ? (
+            <div className="resenias-grid-premium">
+              {reseniasAMostrar.map((resenia) => (
+                <div 
+                  key={resenia._id} 
+                  className={`resenia-card-premium ${reseniasExpandidas[resenia._id] ? 'expanded' : ''}`}
+                  onClick={() => toggleResenia(resenia._id)}
+                >
+                  <div className="resenia-top-premium">
+                    <div className="resenia-avatar-premium">
+                      {resenia.usuarioNombre ? resenia.usuarioNombre.charAt(0).toUpperCase() : "U"}
+                    </div>
+                    <div className="resenia-info-premium">
+                      <h4>{resenia.usuarioNombre || "Cliente"}</h4>
+                      <div className="resenia-stars-premium">
+                        {[...Array(resenia.puntaje)].map((_, i) => (
+                          <span key={i}>★</span>
+                        ))}
+                      </div>
+                    </div>
+                    <span className="resenia-fecha-premium">
+                      {new Date(resenia.fechaCreacion).toLocaleDateString()}
+                    </span>
+                    <div className="resenia-expand-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                  <p className="resenia-descripcion-premium">
+                    "{resenia.descripcion}"
+                  </p>
+                  {resenia.fotos && resenia.fotos.length > 0 && (
+                    <div className="resenia-fotos-premium">
+                      {resenia.fotos.map((foto, index) => (
+                        <img
+                          key={index}
+                          src={foto.data}
+                          alt="Reseña"
+                          className="resenia-foto-premium"
+                          onClick={() => setLightboxImg(foto.data)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="resenias-vacias-premium">
+              <p>Aún no tienes reseñas de clientes.</p>
+            </div>
+          )}
+
+          {resenias.length > 4 && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
+              <button 
+                onClick={() => setMostrarTodasResenias(!mostrarTodasResenias)}
+                className="public-profile-action-btn"
+                style={{ background: '#ffffff', color: '#1e293b', border: '1px solid #cbd5e1', padding: '0.6rem 1.5rem', fontWeight: '600' }}
+              >
+                {mostrarTodasResenias ? 'Ver menos' : 'Ver todas las calificaciones'}
+              </button>
+            </div>
+          )}
         </div>
 
       </section>
@@ -638,6 +760,13 @@ export default function TrabajadorMobile() {
         </div>
 
       </footer> */}
+
+      {lightboxImg && (
+        <div className="perfil-lightbox-overlay" onClick={() => setLightboxImg(null)}>
+          <div className="perfil-lightbox-close" onClick={(e) => { e.stopPropagation(); setLightboxImg(null); }}>×</div>
+          <img src={lightboxImg} className="perfil-lightbox-content" alt="Lightbox" />
+        </div>
+      )}
 
     </div>
   );

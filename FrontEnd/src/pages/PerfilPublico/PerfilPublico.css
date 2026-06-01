@@ -90,7 +90,7 @@
     color: #94a3b8;
 }
 
-.public-profile-avatar > svg {
+.public-profile-avatar>svg {
     width: 60px;
     height: 60px;
 }
@@ -249,5 +249,275 @@
         padding: 1rem;
         margin-left: 0.75rem;
         margin-right: 0.75rem;
+    }
+}
+
+/* --- Reseñas Premium --- */
+.perfil-publico-resenias-section {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.resenias-header-premium {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.resenias-badge-promedio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #2563eb;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 30px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+
+.star-icon {
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.promedio-number {
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.promedio-total {
+    font-size: 1rem;
+    color: #bae6fd;
+    font-weight: 600;
+}
+
+.resenias-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.resenia-card-premium {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.resenia-card-premium:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.resenia-top-premium {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.resenia-avatar-premium {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15);
+}
+
+.resenia-info-premium {
+    flex: 1;
+}
+
+.resenia-info-premium h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.resenia-stars-premium {
+    color: #f59e0b;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    letter-spacing: 2px;
+}
+
+.resenia-fecha-premium {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.resenia-expand-icon {
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    transition: all 0.25s ease;
+    margin-left: 4px;
+}
+
+.resenia-card-premium:hover .resenia-expand-icon {
+    color: #3b82f6;
+    background: #e0ecff;
+}
+
+.resenia-card-premium.expanded .resenia-expand-icon {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.resenia-expand-icon svg {
+    transition: transform 0.3s ease;
+}
+
+.resenia-card-premium.expanded .resenia-expand-icon svg {
+    transform: rotate(180deg);
+}
+
+.resenia-descripcion-premium {
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+    font-style: italic;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 12px;
+    border-left: 4px solid #93c5fd;
+    
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.resenia-card-premium.expanded .resenia-descripcion-premium {
+    display: block;
+    overflow: visible;
+}
+
+.resenia-fotos-premium {
+    margin-top: 1rem;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.resenia-foto-item {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resenia-foto-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.resenias-vacias-premium {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 2px dashed #cbd5e1;
+    color: #64748b;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Lightbox para Perfil */
+.perfil-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+    padding: 1.5rem;
+}
+
+.perfil-lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    animation: scaleIn 0.3s ease;
+}
+
+.perfil-lightbox-img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    object-fit: contain;
+}
+
+.perfil-lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+    z-index: 2001;
+}
+
+.perfil-lightbox-close:hover {
+    transform: scale(1.1) rotate(90deg);
+    color: #ef4444;
+}
+
+@media (max-width: 600px) {
+    .resenias-header-premium {
+        gap: 1rem;
+        align-items: center;
+
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+    }
+
+    .resenias-grid-premium {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-lightbox-content {
+        max-width: 95vw;
     }
 }

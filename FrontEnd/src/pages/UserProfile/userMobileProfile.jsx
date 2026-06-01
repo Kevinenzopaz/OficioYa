@@ -188,8 +188,8 @@ export default function UserMobileProfile() {
 
         {/* ── MODAL EDITAR ──────────────────────────────────────────────── */}
         {openEdit && (
-          <div className="edit-modal" onClick={() => setOpenEdit(false)}>
-            <div className="edit-modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className="edit-modal">
+            <div className="edit-modal-content">
               <h3>Editar Perfil</h3>
               <form className="edit-form" onSubmit={handleEditSubmit}>
 
