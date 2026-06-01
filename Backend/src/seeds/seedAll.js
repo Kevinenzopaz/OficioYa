@@ -1,11 +1,8 @@
 /**
- * Script de Seed para poblar Oficios, Usuarios, Trabajadores y Servicios en MongoDB.
+ * Script de Seed para poblar Oficios, Usuarios, Trabajadores, Servicios, Contratos y Reseñas en MongoDB.
  * 
  * Uso:
  *   npm run seed:all o node src/seeds/seedAll.js
- * 
- * Este script conecta a la DB, limpia las colecciones e inserta 
- * gran cantidad de datos de prueba coherentes para probar la app.
  */
 
 const mongoose = require('mongoose');
@@ -13,6 +10,8 @@ const Usuario = require('../modelos/Usuario');
 const Trabajador = require('../modelos/Trabajador');
 const Servicio = require('../modelos/Servicio');
 const Oficio = require('../modelos/Oficio');
+const Contrato = require('../modelos/Contrato');
+const Resenia = require('../modelos/Resenia');
 
 const OFICIOS_SEED = [
     { titulo: 'electricista', imagenUrl: 'https://cursodeinstalador.com/wp-content/uploads/2023/11/electricista-de-confianza-1.jpg' },
@@ -51,7 +50,13 @@ const TRABAJADORES_SEED = [
     { nombre: 'Miguel', apellido: 'Torres', email: 'miguel@mecanico.com', password: '123', oficios: ['mecanico'] },
     { nombre: 'Marta', apellido: 'Ruiz', email: 'marta@limpieza.com', password: '123', oficios: ['limpieza'] },
     { nombre: 'Diego', apellido: 'Silva', email: 'diego@albañil.com', password: '123', oficios: ['albañil', 'pintor'] },
-    { nombre: 'Valeria', apellido: 'Paz', email: 'valeria@tapicero.com', password: '123', oficios: ['tapicero'] }
+    { nombre: 'Valeria', apellido: 'Paz', email: 'valeria@tapicero.com', password: '123', oficios: ['tapicero'] },
+    // NUEVOS TRABAJADORES
+    { nombre: 'Fernando', apellido: 'Peralta', email: 'fernando@pintor.com', password: '123', oficios: ['pintor', 'albañil'] },
+    { nombre: 'Clara', apellido: 'Villalba', email: 'clara@tecnico.com', password: '123', oficios: ['tecnico de pc', 'electricista'] },
+    { nombre: 'Hugo', apellido: 'Sosa', email: 'hugo@herrero.com', password: '123', oficios: ['herrero'] },
+    { nombre: 'Patricia', apellido: 'Blanco', email: 'patricia@jardinero.com', password: '123', oficios: ['jardinero', 'limpieza'] },
+    { nombre: 'Ricardo', apellido: 'Cruz', email: 'ricardo@mecanico.com', password: '123', oficios: ['mecanico', 'flete'] }
 ];
 
 const seedAll = async () => {
@@ -64,7 +69,9 @@ const seedAll = async () => {
         await Trabajador.deleteMany({});
         await Servicio.deleteMany({});
         await Oficio.deleteMany({});
-        console.log('🗑️  Colecciones limpiadas (Oficios, Usuarios, Trabajadores, Servicios)');
+        await Contrato.deleteMany({});
+        await Resenia.deleteMany({});
+        console.log('🗑️  Colecciones limpiadas (Oficios, Usuarios, Trabajadores, Servicios, Contratos, Reseñas)');
 
         // Insertar Oficios
         const oficiosInserted = await Oficio.insertMany(OFICIOS_SEED);
@@ -106,29 +113,69 @@ const seedAll = async () => {
             { titulo: 'Mantenimiento de jardines', oficio: 'jardinero', descripcion: 'Corte de pasto, poda de cercos, diseño de jardines y control de plagas.', trabajadorId: workersInserted[5]._id.toString() },
             { titulo: 'Limpieza post-obra', oficio: 'limpieza', descripcion: 'Servicio de limpieza profunda para casas recién construidas o remodeladas.', trabajadorId: workersInserted[5]._id.toString() },
 
-            // Roberto (Flete)
-            { titulo: 'Mudanzas chicas y fletes', oficio: 'flete', descripcion: 'Fletes y mini mudanzas en toda la capital y GBA. Camioneta espaciosa y peones opcionales.', trabajadorId: workersInserted[6]._id.toString() },
+            // Fernando (NUEVO)
+            { titulo: 'Pintura exterior e interior', oficio: 'pintor', descripcion: 'Pintura general de casas y departamentos.', trabajadorId: workersInserted[12]._id.toString() },
+            { titulo: 'Colocación de cerámicos', oficio: 'albañil', descripcion: 'Colocación de pisos y revestimientos cerámicos y porcelanatos.', trabajadorId: workersInserted[12]._id.toString() },
+            
+            // Clara (NUEVO)
+            { titulo: 'Armado de PC Gamer', oficio: 'tecnico de pc', descripcion: 'Asesoramiento, ensamble y configuración de PC.', trabajadorId: workersInserted[13]._id.toString() },
 
-            // Jorge (Cerrajero)
-            { titulo: 'Apertura de puertas 24hs', oficio: 'cerrajero', descripcion: 'Servicio de cerrajería de urgencia las 24 horas. Trabajos sin romper.', trabajadorId: workersInserted[7]._id.toString() },
-            { titulo: 'Cambio de combinaciones', oficio: 'cerrajero', descripcion: 'Cambio de combinaciones y tambores para puertas de seguridad.', trabajadorId: workersInserted[7]._id.toString() },
+            // Hugo (NUEVO)
+            { titulo: 'Soldaduras a domicilio', oficio: 'herrero', descripcion: 'Reparación de rejas, portones y estructuras metálicas.', trabajadorId: workersInserted[14]._id.toString() },
 
-            // Miguel (Mecanico)
-            { titulo: 'Mecánica ligera a domicilio', oficio: 'mecanico', descripcion: 'Cambio de aceite, filtros, pastillas de freno, revisión general para VTV. Voy a tu casa.', trabajadorId: workersInserted[8]._id.toString() },
+            // Patricia (NUEVO)
+            { titulo: 'Poda en altura', oficio: 'jardinero', descripcion: 'Servicio de poda y mantenimiento de árboles.', trabajadorId: workersInserted[15]._id.toString() },
 
-            // Marta (Limpieza)
-            { titulo: 'Limpieza de oficinas', oficio: 'limpieza', descripcion: 'Servicio de limpieza recurrente para oficinas y locales comerciales.', trabajadorId: workersInserted[9]._id.toString() },
-
-            // Diego (Albañil, Pintor)
-            { titulo: 'Construcción de parrillas', oficio: 'albañil', descripcion: 'Armado de parrillas a medida con ladrillo a la vista y tejados.', trabajadorId: workersInserted[10]._id.toString() },
-            { titulo: 'Pintura exterior e impermeabilización', oficio: 'pintor', descripcion: 'Trabajos de altura, impermeabilización de frentes y pintura exterior.', trabajadorId: workersInserted[10]._id.toString() },
-
-            // Valeria (Tapicero)
-            { titulo: 'Tapizado de sillas y sillones', oficio: 'tapicero', descripcion: 'Renovamos tus muebles con las mejores telas. Presupuestos por WhatsApp con foto.', trabajadorId: workersInserted[11]._id.toString() }
+            // Ricardo (NUEVO)
+            { titulo: 'Fletes y auxilio mecánico', oficio: 'mecanico', descripcion: 'Traslado de vehículos y auxilio ligero en ruta.', trabajadorId: workersInserted[16]._id.toString() },
         ];
 
         const servicesInserted = await Servicio.insertMany(SERVICIOS_SEED);
         console.log(`✅ ${servicesInserted.length} Servicios insertados`);
+
+        // Crear Contratos
+        const CONTRATOS_SEED = [
+            // Carlos (0)
+            { usuarioId: usersInserted[0]._id.toString(), trabajadorId: workersInserted[0]._id.toString(), servicioTitulo: 'Reparación de cortocircuitos y tableros', titulo: 'Arreglar tablero', descripcion: 'Se cortó la luz en media casa', telefono: '1122334455', ubicacion: 'CABA', estado: 'aceptado', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 10) },
+            { usuarioId: usersInserted[1]._id.toString(), trabajadorId: workersInserted[0]._id.toString(), servicioTitulo: 'Instalación de luminarias LED', titulo: 'Cambiar luces local', descripcion: 'Tengo 10 dicroicas para cambiar a led', telefono: '1122334455', ubicacion: 'CABA', estado: 'pendiente', fechaCreacion: new Date() },
+            
+            // Ana (1)
+            { usuarioId: usersInserted[2]._id.toString(), trabajadorId: workersInserted[1]._id.toString(), servicioTitulo: 'Destapación y arreglo de cañerías', titulo: 'Destapar bacha', descripcion: 'La bacha de la cocina está tapada hace dos días', telefono: '1122334455', ubicacion: 'Quilmes', estado: 'aceptado', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5) },
+            { usuarioId: usersInserted[3]._id.toString(), trabajadorId: workersInserted[1]._id.toString(), servicioTitulo: 'Instalación de termotanques', titulo: 'Instalar termo Rheem', descripcion: 'Compré uno nuevo y necesito sacarlo e instalar', telefono: '1122334455', ubicacion: 'Avellaneda', estado: 'rechazado', fechaCreacion: new Date() },
+            
+            // Sofia (3)
+            { usuarioId: usersInserted[0]._id.toString(), trabajadorId: workersInserted[3]._id.toString(), servicioTitulo: 'Armado de muebles a medida', titulo: 'Armar ropero', descripcion: 'Es un ropero de pino grande', telefono: '1122334455', ubicacion: 'CABA', estado: 'revision', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2) },
+            
+            // Fernando (12)
+            { usuarioId: usersInserted[1]._id.toString(), trabajadorId: workersInserted[12]._id.toString(), servicioTitulo: 'Pintura exterior e interior', titulo: 'Pintar living', descripcion: 'Paredes y techo de living de 4x4', telefono: '1122334455', ubicacion: 'Lanus', estado: 'aceptado', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30) },
+            
+            // Clara (13)
+            { usuarioId: usersInserted[2]._id.toString(), trabajadorId: workersInserted[13]._id.toString(), servicioTitulo: 'Armado de PC Gamer', titulo: 'Armar PC nueva', descripcion: 'Tengo los componentes en caja', telefono: '1122334455', ubicacion: 'CABA', estado: 'aceptado', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 60) },
+            
+            // Hugo (14)
+            { usuarioId: usersInserted[3]._id.toString(), trabajadorId: workersInserted[14]._id.toString(), servicioTitulo: 'Soldaduras a domicilio', titulo: 'Soldar reja', descripcion: 'Se desoldó una bisagra', telefono: '1122334455', ubicacion: 'CABA', estado: 'pendiente', fechaCreacion: new Date() }
+        ];
+
+        const contratosInserted = await Contrato.insertMany(CONTRATOS_SEED);
+        console.log(`✅ ${contratosInserted.length} Contratos insertados`);
+
+        // Crear Reseñas (sólo para contratos aceptados)
+        const RESENIAS_SEED = [
+            // Carlos (Contrato 0)
+            { contratoId: contratosInserted[0]._id.toString(), trabajadorId: workersInserted[0]._id.toString(), usuarioId: usersInserted[0]._id.toString(), puntaje: 5, descripcion: 'Carlos vino puntual y arregló el tablero súper rápido. Muy amable y profesional, explicó todo lo que hizo. Lo recomiendo 100%.', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 8) },
+            
+            // Ana (Contrato 2)
+            { contratoId: contratosInserted[2]._id.toString(), trabajadorId: workersInserted[1]._id.toString(), usuarioId: usersInserted[2]._id.toString(), puntaje: 4, descripcion: 'Destapó la bacha perfecto. Cobró lo acordado. La única crítica es que llegó unos minutos tarde, pero el trabajo excelente.', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 4) },
+            
+            // Fernando (Contrato 5)
+            { contratoId: contratosInserted[5]._id.toString(), trabajadorId: workersInserted[12]._id.toString(), usuarioId: usersInserted[1]._id.toString(), puntaje: 5, descripcion: 'El living quedó hermoso, súper prolijo y no manchó nada el piso. Fernando es un crack.', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 28) },
+            
+            // Clara (Contrato 6)
+            { contratoId: contratosInserted[6]._id.toString(), trabajadorId: workersInserted[13]._id.toString(), usuarioId: usersInserted[2]._id.toString(), puntaje: 5, descripcion: 'Me armó la PC en un par de horas, instaló Windows y todo quedó volando. Excelente predisposición.', fechaCreacion: new Date(Date.now() - 1000 * 60 * 60 * 24 * 55) }
+        ];
+
+        const reseniasInserted = await Resenia.insertMany(RESENIAS_SEED);
+        console.log(`✅ ${reseniasInserted.length} Reseñas insertadas`);
 
     } catch (error) {
         console.error('❌ Error en el seed:', error.message);
