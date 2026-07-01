@@ -114,14 +114,14 @@ const Contrato = () => {
 
   };
 
-  // const handleFotosResenia = (e) => {
+  const handleFotosResenia = (e) => {
 
-  //   setReseniaData({
-  //     ...reseniaData,
-  //     fotos: Array.from(e.target.files)
-  //   });
+    setReseniaData({
+      ...reseniaData,
+      fotos: Array.from(e.target.files)
+    });
 
-  // };
+  };
 
   const handleCrearResenia = async () => {
 
@@ -532,20 +532,40 @@ const Contrato = () => {
 
               </div>
 
-              {/* <div className="review-form-group">
+              <div className="review-form-group">
 
                 <label>Fotos</label>
 
-                <input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={
-                    handleFotosResenia
-                  }
-                />
+                <div className="review-file-area">
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    onChange={handleFotosResenia}
+                    className="review-file-input"
+                    id="review-fotos-input"
+                  />
+                  <label htmlFor="review-fotos-input" className="review-file-label">
+                    {reseniaData.fotos && reseniaData.fotos.length > 0 ? (
+                      <span className="review-file-name">
+                        {reseniaData.fotos.length === 1
+                          ? reseniaData.fotos[0].name
+                          : `${reseniaData.fotos.length} archivos seleccionados`}
+                      </span>
+                    ) : (
+                      <>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span className="texto-fotos">Seleccionar fotos (opcional)</span>
+                      </>
+                    )}
+                  </label>
+                </div>
 
-              </div> */}
+              </div>
 
               <div className="review-form-group">
 
